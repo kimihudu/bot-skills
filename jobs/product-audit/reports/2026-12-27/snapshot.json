@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-27T20:13:42+00:00",
+  "date": "2026-12-27",
+  "products": [
+    {
+      "url": "https://bra.happyhandspottery.ca/product/brampton-clay-confidence-intro-to-the-pottery-wheel-workshop-2",
+      "name": "Clay & Confidence: Intro to the Pottery Wheel Workshop",
+      "price": "75.00",
+      "types": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "images": 2,
+      "images_missing_alt": 0,
+      "description_chars": 3461,
+      "date": "2027-01-02",
+      "expired": false,
+      "flags": [
+        "no Product JSON-LD"
+      ],
+      "status": 200
+    },
+    {
+      "url": "https://bra.happyhandspottery.ca/product/brampton-clay-play-open-handbuilding-workshop-jan-2nd",
+      "name": "Clay Play: Open Handbuilding Workshop Jan 2nd",
+      "price": "45.00",
+      "types": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "images": 2,
+      "images_missing_alt": 0,
+      "description_chars": 4129,
+      "date": "2027-01-02",
+      "expired": false,
+      "flags": [
+        "no Product JSON-LD"
+      ],
+      "status": 200
+    },
+    {
+      "url": "https://bra.happyhandspottery.ca/product/brampton-first-spin-beginner-wheel-throwing-workshop-2",
+      "name": "First Spin: Beginner Wheel Throwing Workshop",
+      "price": "75.00",
+      "types": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "images": 2,
+      "images_missing_alt": 0,
+      "description_chars": 3431,
+      "date": "2027-01-02",
+      "expired": false,
+      "flags": [
+        "no Product JSON-LD"
+      ],
+      "status": 200
+    }
+  ],
+  "price_changes": []
+}

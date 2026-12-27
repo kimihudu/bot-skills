@@ -14,6 +14,11 @@
       "id": "daily-trend-research",
       "name": "Daily trend research",
       "report": "2026-12-27-pottery-art-trends.md"
+    },
+    {
+      "id": "product-daily-audit",
+      "name": "Product audit",
+      "report": "jobs/product-audit/reports/2026-12-27/report.md"
     }
   ]
 }

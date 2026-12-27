@@ -3,6 +3,8 @@
 |---|---|---|
 | qa-website | qa | Crawl homepages, check links/images, flag location copy bugs |
 | aeo-website-check | seo | Daily AEO + GBP scorecard for both studio sites |
+| product-daily-audit | qa | Daily product price + product info audit on both shops |
+| gmb-daily-audit | seo | Daily Google Business Profile audit (needs Google API key) |
 | daily-trend-research | default | Daily trend report with social, product and service ideas |
 
 ## Reports
@@ -14,6 +16,8 @@
 ## Jobs
 
 - `jobs/aeo-gbp-grader/` — AEO & GBP Grader (PRD, skill, CLI, reports)
+- `jobs/product-audit/` — daily product pricing + product info audit (CLI, reports)
+- `jobs/gmb-audit/` — daily GMB profile audit (request + skill; needs Google API key)
 - `jobs/qa-website/` — QA website, report the bug (request, skill, reports)
 
 ## Usage

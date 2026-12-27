@@ -1,3 +1,4 @@
 name,runs_per_day,read_by_someone,has_event,long_chat,fixed_steps
 qa-website,1,yes,no,no,yes
 aeo-website-check,1,yes,no,no,yes
+product-daily-audit,1,yes,no,no,yes
