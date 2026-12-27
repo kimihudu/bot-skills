@@ -1,0 +1,25 @@
+{
+  "note": "synthetic fixture for offline testing — not real Clarity data",
+  "live": [
+    {"metricName": "Traffic", "information": [{"totalSessionCount": "1234", "totalBotSessionCount": "210", "distantUserCount": "980", "PagesPerSessionPercentage": 1.8}]},
+    {"metricName": "DeadClickCount", "information": [{"totalDeadClickCount": "15"}]},
+    {"metricName": "ScrollDepth", "information": [{"averageScrollDepth": 62}]}
+  ],
+  "url": [
+    {"metricName": "PopularPages", "information": [
+      {"URL": "https://bra.happyhandspottery.ca/", "pageViews": "540", "sessions": "430"},
+      {"URL": "https://bra.happyhandspottery.ca/best-pottery-and-art-classes-in-brampton", "pageViews": "180", "sessions": "150"},
+      {"URL": "https://bra.happyhandspottery.ca/volunteer-brampton", "pageViews": "3", "sessions": "2"}
+    ]},
+    {"metricName": "DeadClickCount", "information": [
+      {"URL": "https://bra.happyhandspottery.ca/", "deadClickCount": "11"},
+      {"URL": "https://bra.happyhandspottery.ca/best-pottery-and-art-classes-in-brampton", "deadClickCount": "4"}
+    ]},
+    {"metricName": "RageClickCount", "information": [
+      {"URL": "https://bra.happyhandspottery.ca/", "rageClickCount": "3"}
+    ]},
+    {"metricName": "ScrollDepth", "information": [
+      {"URL": "https://bra.happyhandspottery.ca/", "averageScrollDepth": 64}
+    ]}
+  ]
+}

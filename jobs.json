@@ -19,6 +19,11 @@
       "id": "product-daily-audit",
       "name": "Product audit",
       "report": "jobs/product-audit/reports/2026-12-27/report.md"
+    },
+    {
+      "id": "clarity-daily-report",
+      "name": "Clarity report",
+      "report": "jobs/clarity-report/reports/2026-12-27/report.md"
     }
   ]
 }
