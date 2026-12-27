@@ -1,0 +1,647 @@
+{
+  "generated_at": "2026-12-27T19:30:39+00:00",
+  "locations": {
+    "brampton": {
+      "label": "Downtown Brampton",
+      "url": "https://bra.happyhandspottery.ca/",
+      "score": 67.5,
+      "modules": {
+        "website": {
+          "earned": 21.0,
+          "measured": 25.0,
+          "score": 21.0,
+          "total": 25
+        },
+        "keywords": {
+          "earned": 6.0,
+          "measured": 15.0,
+          "score": 6.0,
+          "total": 15
+        }
+      },
+      "checks": [
+        {
+          "module": "website",
+          "id": "https",
+          "label": "HTTPS on every fetched page",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "viewport",
+          "label": "Mobile viewport meta",
+          "weight": 2,
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "title",
+          "label": "Homepage title tag (10\u201370 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "65 chars: \ud83d\udc34 Pottery & Art Classes in Downtown Brampton | Happy Hands Studio",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "meta_description",
+          "label": "Meta description (50\u2013160 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "160 chars",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "h1",
+          "label": "Exactly one H1 on the homepage",
+          "weight": 2,
+          "passed": true,
+          "detail": "1 H1: ['Happy Hands Pottery \u2014 pottery and art classes in Brampton']",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "alt_text",
+          "label": "Images carry alt text (\u226590%)",
+          "weight": 2,
+          "passed": true,
+          "detail": "172/173 images with alt",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "broken_links",
+          "label": "No broken links on crawled pages",
+          "weight": 4,
+          "passed": true,
+          "detail": "none (50 unchecked \u2014 429/errors)",
+          "priority": "High",
+          "fix": "Repair or redirect the failing internal links"
+        },
+        {
+          "module": "website",
+          "id": "schema_local",
+          "label": "LocalBusiness JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "Answer, ArtGallery, FAQPage, LocalBusiness, OpeningHoursSpecification, PostalAddress, Question, WebSite",
+          "priority": "High",
+          "fix": "Add LocalBusiness JSON-LD with name, address, phone, geo"
+        },
+        {
+          "module": "website",
+          "id": "schema_course",
+          "label": "Course JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Course schema to workshop/class pages"
+        },
+        {
+          "module": "website",
+          "id": "schema_event",
+          "label": "Event JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Event schema to event pages"
+        },
+        {
+          "module": "website",
+          "id": "cta",
+          "label": "Booking CTA present",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_pottery",
+          "label": "'pottery' in title or H1",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_pottery",
+          "label": "'pottery' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_pottery",
+          "label": "Dedicated page for 'pottery'",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "matched slug",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'pottery'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_watercolour",
+          "label": "'watercolour' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_watercolour",
+          "label": "'watercolour' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_watercolour",
+          "label": "Dedicated page for 'watercolour'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'watercolour'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_kids art",
+          "label": "'kids art' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_kids art",
+          "label": "'kids art' in body copy",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_kids art",
+          "label": "Dedicated page for 'kids art'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'kids art'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_date night",
+          "label": "'date night' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_date night",
+          "label": "'date night' in body copy",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_date night",
+          "label": "Dedicated page for 'date night'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'date night'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_team building",
+          "label": "'team building' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_team building",
+          "label": "'team building' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_team building",
+          "label": "Dedicated page for 'team building'",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "matched slug",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'team building'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_gift cards",
+          "label": "'gift cards' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_gift cards",
+          "label": "'gift cards' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_gift cards",
+          "label": "Dedicated page for 'gift cards'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'gift cards'"
+        }
+      ],
+      "notes": [
+        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+      ],
+      "crawl": {
+        "pages": 11,
+        "links_checked": 60,
+        "blocked": null
+      }
+    },
+    "vaughan": {
+      "label": "Vaughan VMC",
+      "url": "https://vau.happyhandspottery.ca/",
+      "score": 67.5,
+      "modules": {
+        "website": {
+          "earned": 21.0,
+          "measured": 25.0,
+          "score": 21.0,
+          "total": 25
+        },
+        "keywords": {
+          "earned": 6.0,
+          "measured": 15.0,
+          "score": 6.0,
+          "total": 15
+        }
+      },
+      "checks": [
+        {
+          "module": "website",
+          "id": "https",
+          "label": "HTTPS on every fetched page",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "viewport",
+          "label": "Mobile viewport meta",
+          "weight": 2,
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "title",
+          "label": "Homepage title tag (10\u201370 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "61 chars: \ud83d\udc34 Pottery & Art Classes in Vaughan (VMC) | Happy Hands Studio",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "meta_description",
+          "label": "Meta description (50\u2013160 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "152 chars",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "h1",
+          "label": "Exactly one H1 on the homepage",
+          "weight": 2,
+          "passed": true,
+          "detail": "1 H1: ['Happy Hands Pottery \u2014 pottery and art classes in Vaughan']",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "alt_text",
+          "label": "Images carry alt text (\u226590%)",
+          "weight": 2,
+          "passed": true,
+          "detail": "117/120 images with alt",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "broken_links",
+          "label": "No broken links on crawled pages",
+          "weight": 4,
+          "passed": true,
+          "detail": "none (40 unchecked \u2014 429/errors)",
+          "priority": "High",
+          "fix": "Repair or redirect the failing internal links"
+        },
+        {
+          "module": "website",
+          "id": "schema_local",
+          "label": "LocalBusiness JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "Answer, ArtGallery, FAQPage, LocalBusiness, OpeningHoursSpecification, PostalAddress, Question, WebSite",
+          "priority": "High",
+          "fix": "Add LocalBusiness JSON-LD with name, address, phone, geo"
+        },
+        {
+          "module": "website",
+          "id": "schema_course",
+          "label": "Course JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Course schema to workshop/class pages"
+        },
+        {
+          "module": "website",
+          "id": "schema_event",
+          "label": "Event JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Event schema to event pages"
+        },
+        {
+          "module": "website",
+          "id": "cta",
+          "label": "Booking CTA present",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_pottery",
+          "label": "'pottery' in title or H1",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_pottery",
+          "label": "'pottery' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_pottery",
+          "label": "Dedicated page for 'pottery'",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "matched slug",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'pottery'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_watercolour",
+          "label": "'watercolour' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_watercolour",
+          "label": "'watercolour' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_watercolour",
+          "label": "Dedicated page for 'watercolour'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'watercolour'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_kids art",
+          "label": "'kids art' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_kids art",
+          "label": "'kids art' in body copy",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_kids art",
+          "label": "Dedicated page for 'kids art'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'kids art'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_date night",
+          "label": "'date night' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_date night",
+          "label": "'date night' in body copy",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_date night",
+          "label": "Dedicated page for 'date night'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'date night'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_team building",
+          "label": "'team building' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_team building",
+          "label": "'team building' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_team building",
+          "label": "Dedicated page for 'team building'",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "matched slug",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'team building'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_title_gift cards",
+          "label": "'gift cards' in title or H1",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_body_gift cards",
+          "label": "'gift cards' in body copy",
+          "weight": 1,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "keywords",
+          "id": "kw_page_gift cards",
+          "label": "Dedicated page for 'gift cards'",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "no matching URL",
+          "priority": "Medium",
+          "fix": "Create a dedicated landing page for 'gift cards'"
+        }
+      ],
+      "notes": [
+        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+      ],
+      "crawl": {
+        "pages": 9,
+        "links_checked": 49,
+        "blocked": null
+      }
+    }
+  }
+}
