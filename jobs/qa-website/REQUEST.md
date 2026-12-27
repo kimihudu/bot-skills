@@ -14,7 +14,7 @@ bug with its exact URL and a severity, and say what was not checked.
 Out of scope: forms and checkout submission, mobile layout, page speed, accessibility.
 
 ## Output
-- `qa/<date>-qa-report.md`: links checked, status counts, image result, each bug with exact
+- `jobs/qa-website/reports/<date>-qa-report.md`: links checked, status counts, image result, each bug with exact
   URL and severity, and a "what was not checked" section.
 - Commit and push to bot-skills.
 
@@ -28,5 +28,5 @@ Out of scope: forms and checkout submission, mobile layout, page speed, accessib
 - Submit forms, change site settings, or edit the site.
 
 ## How it runs
-- Skill: `qa/SKILL.md`
-- Last report: `qa/2026-12-27-qa-report.md`
+- Skill: `jobs/qa-website/SKILL.md`
+- Last report: `jobs/qa-website/reports/2026-12-27-qa-report.md`

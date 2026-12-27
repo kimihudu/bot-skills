@@ -1,8 +1,8 @@
 # QA website — report the bug
 
 Job request: [REQUEST.md](REQUEST.md)
-Skill: [../../qa/SKILL.md](../../qa/SKILL.md)
-Last report: [../../qa/2026-12-27-qa-report.md](../../qa/2026-12-27-qa-report.md)
+Skill: [SKILL.md](SKILL.md)
+Last report: [reports/2026-12-27-qa-report.md](reports/2026-12-27-qa-report.md)
 
 ## Last run — 2026-12-27
 - 56 internal links checked (29 Brampton, 27 Vaughan): all 200, no 404s.
@@ -20,4 +20,4 @@ Last report: [../../qa/2026-12-27-qa-report.md](../../qa/2026-12-27-qa-report.md
 2. Collect same-origin links, fetch each, record HTTP status.
 3. Check every `<img>` for a failed load.
 4. Spot-check location copy (Vaughan slugs, photos, emails).
-5. Write `qa/<date>-qa-report.md`, commit and push.
+5. Write `jobs/qa-website/reports/<date>-qa-report.md`, commit and push.

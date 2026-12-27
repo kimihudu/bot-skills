@@ -7,9 +7,9 @@
 ## Reports
 
 - `2026-12-27-pottery-art-trends.md` — daily trend research (pottery/art)
-- `qa/2026-12-27-qa-report.md` — website QA pass
+- `jobs/qa-website/reports/2026-12-27-qa-report.md` — website QA pass
 
 ## Jobs
 
 - `jobs/local-seo-gbp-grader/` — Local SEO & GBP Grader (PRD + Phase 1 CLI)
-- `jobs/qa-website/` — QA website, report the bug (request + links to skill and last report)
+- `jobs/qa-website/` — QA website, report the bug (request, skill, reports)
