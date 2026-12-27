@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GrokBot team — live graph preview</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 32px 26px;
+    background: #0a0e14; color: #e6edf3;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 3px; letter-spacing: -0.01em; }
+  .sub { color: #8b98a5; font-size: 12.5px; }
+  .live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #4ade80; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+
+  .label { font-size: 10.5px; letter-spacing: .12em; color: #64748b; margin: 0 0 8px; font-weight: 700; }
+
+  .roster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 18px; }
+  .seat { background: #111720; border: 1px solid #1e293b; border-radius: 11px; padding: 10px 11px 9px; }
+  .seat .name { font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+  .seat .job { font-size: 11px; color: #94a3b8; line-height: 1.35; margin-bottom: 7px; }
+  .seat .rules { display: flex; flex-wrap: wrap; gap: 4px; }
+  .r { font-size: 9.5px; padding: 1px 5px; border-radius: 5px; background: #1e293b; color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .seat .bot { font-size: 10px; color: #64748b; margin-top: 6px; }
+
+  .card { background: #111720; border: 1px solid #1e293b; border-radius: 14px; padding: 14px 16px 12px; margin-bottom: 14px; }
+  .card-head { display: flex; align-items: center; gap: 9px; margin-bottom: 2px; }
+  .card h2 { font-size: 14.5px; margin: 0; font-weight: 600; }
+  .chip { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: #1d4ed8; color: #fff; font-weight: 600; }
+  .chip.green { background: #166534; }
+  .desc { color: #8b98a5; font-size: 11.5px; margin: 0 0 10px; }
+
+  .flow { display: flex; align-items: stretch; }
+  .step { flex: 1; background: #0d131b; border: 1px solid #223042; border-radius: 10px; padding: 7px 8px 8px; font-size: 10.8px; line-height: 1.32; opacity: .28; position: relative; }
+  .step .n { display: block; font-size: 9px; color: #60a5fa; font-weight: 700; letter-spacing: .09em; margin-bottom: 3px; }
+  .step .who { display: inline-block; font-size: 8.5px; padding: 1px 5px; border-radius: 4px; margin-bottom: 4px; font-weight: 600; }
+  .who.cos { background: rgba(167,139,250,.18); color: #c4b5fd; }
+  .who.res { background: rgba(56,189,248,.16); color: #7dd3fc; }
+  .who.bld { background: rgba(251,191,36,.16); color: #fcd34d; }
+  .who.des { background: rgba(244,114,182,.16); color: #f9a8d4; }
+  .who.ver { background: rgba(248,113,113,.16); color: #fca5a5; }
+  .who.qa  { background: rgba(52,211,153,.16); color: #6ee7b7; }
+  .step.lit { opacity: 1; border-color: #3b82f6; box-shadow: inset 0 0 0 1px #3b82f6, 0 0 16px rgba(59,130,246,.25); transition: opacity .22s, border-color .22s, box-shadow .22s; }
+  .arrow { display: flex; align-items: center; padding: 0 4px; color: #334155; font-size: 13px; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 11.5px; color: #8b98a5; }
+  .stats b { color: #e6edf3; font-weight: 600; }
+  .proof { color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+
+  .rulebook { background: #0f141c; border: 1px solid #1e293b; border-radius: 12px; padding: 12px 16px; margin-top: 2px; }
+  .rulebook .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 18px; }
+  .rulebook .line { font-size: 10.8px; color: #94a3b8; }
+  .rulebook .rr { color: #60a5fa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; margin-right: 5px; }
+
+  footer { display: flex; gap: 20px; color: #64748b; font-size: 11px; margin-top: 10px; }
+  footer b { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>GrokBot team — live graph preview</h1>
+    <div class="sub">six seats, one job each · daily tasks mapped to seats · 27 Dec 2026</div>
+  </div>
+  <div class="live"><span class="dot"></span> running</div>
+</header>
+
+<div class="label">TEAM — SIX SEATS</div>
+<div class="roster">
+  <div class="seat">
+    <div class="name">Chief of Staff</div>
+    <div class="job">be the only door · kill switch</div>
+    <div class="rules"><span class="r">R02</span><span class="r">R03</span><span class="r">R12</span></div>
+    <div class="bot">bot: default</div>
+  </div>
+  <div class="seat">
+    <div class="name">Researcher</div>
+    <div class="job">link or skip · one page, one call</div>
+    <div class="rules"><span class="r">R01</span><span class="r">R04</span></div>
+    <div class="bot">bot: default</div>
+  </div>
+  <div class="seat">
+    <div class="name">Builder</div>
+    <div class="job">plan before code · never touch main</div>
+    <div class="rules"><span class="r">R09</span><span class="r">R10</span></div>
+    <div class="bot">bot: qa · site-watch</div>
+  </div>
+  <div class="seat">
+    <div class="name">Designer</div>
+    <div class="job">three directions · match the brand</div>
+    <div class="rules"><span class="r">R05</span></div>
+    <div class="bot">bot: default</div>
+  </div>
+  <div class="seat">
+    <div class="name">Night Shift</div>
+    <div class="job">night queue · budget alarm</div>
+    <div class="rules"><span class="r">R06</span><span class="r">R07</span><span class="r">R08</span></div>
+    <div class="bot">bot: —</div>
+  </div>
+  <div class="seat">
+    <div class="name">Verifier</div>
+    <div class="job">fresh eyes · say what you skipped</div>
+    <div class="rules"><span class="r">R11</span></div>
+    <div class="bot">bot: qa</div>
+  </div>
+</div>
+
+<div class="card" id="c1">
+  <div class="card-head">
+    <h2>QA website — report the bug</h2>
+    <span class="chip">bot: qa</span>
+  </div>
+  <p class="desc">Daily trigger → browser pass over the three homepages → links, images, location copy → dated report → push to bot-skills</p>
+  <div class="flow">
+    <div class="step"><span class="n">TRIGGER</span><span class="who cos">Chief of Staff</span><br>daily timer wakes <b>qa</b></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">LOAD</span><span class="who ver">Verifier</span><br>read <span class="proof">qa/SKILL.md</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">OPEN</span><span class="who qa">qa</span><br>3 homepages, real browser: 200 + title</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">CRAWL</span><span class="who qa">qa</span><br>every link → HTTP status</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">CHECK</span><span class="who qa">qa</span><br>images · Vaughan slug / photo / email</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">WRITE</span><span class="who ver">Verifier</span><br><span class="proof">qa/&lt;date&gt;-qa-report.md</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">SHIP</span><span class="who bld">Builder</span><br>commit + push</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">REPORT</span><span class="who cos">Chief of Staff</span><br>summary in Telegram</div>
+  </div>
+  <div class="stats">
+    <span><b>56</b> links</span>
+    <span><b>0</b> 404s</span>
+    <span><b>0</b> broken images</span>
+    <span><b>4</b> issues</span>
+    <span>proof: <span class="proof">qa/2026-12-27-qa-report.md</span></span>
+  </div>
+</div>
+
+<div class="card" id="c2">
+  <div class="card-head">
+    <h2>Daily trend research — filter: pottery + art</h2>
+    <span class="chip green">bot: default</span>
+  </div>
+  <p class="desc">Daily trigger → search Trends, TikTok, Instagram, Facebook → filter to the category → 5–7 trends with social / product / service ideas → push</p>
+  <div class="flow">
+    <div class="step"><span class="n">TRIGGER</span><span class="who cos">Chief of Staff</span><br>daily timer wakes <b>default</b></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">LOAD</span><span class="who res">Researcher</span><br>read <span class="proof">trend-research/SKILL.md</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">SEARCH</span><span class="who res">Researcher</span><br>Trends · TikTok · IG · FB</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">FILTER</span><span class="who res">Researcher</span><br>filter: <b>pottery, art</b></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">DISTILL</span><span class="who res">Researcher</span><br>5–7 trends, source + date</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">IDEAS</span><span class="who des">Designer</span><br>social · product · service</div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">WRITE</span><span class="who res">Researcher</span><br><span class="proof">trend-research/&lt;date&gt;.md</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">SHIP</span><span class="who bld">Builder</span><br>commit + push</div>
+  </div>
+  <div class="stats">
+    <span><b>5</b> trends</span>
+    <span><b>4</b> sources (1 not checked)</span>
+    <span><b>15</b> ideas</span>
+    <span>proof: <span class="proof">2026-12-27-pottery-art-trends.md</span></span>
+  </div>
+</div>
+
+<div class="rulebook">
+  <div class="label">RULES — THE TWELVE</div>
+  <div class="grid">
+    <div class="line"><span class="rr">R01</span>new bot only for a recurring job or its own tools</div>
+    <div class="line"><span class="rr">R02</span>say the goal back before work starts</div>
+    <div class="line"><span class="rr">R03</span>the bot saves what you teach as a skill</div>
+    <div class="line"><span class="rr">R04</span>keep skills in a private repo, outside the chat</div>
+    <div class="line"><span class="rr">R05</span>watch, correct, save, then automate</div>
+    <div class="line"><span class="rr">R06</span>wake on events, not timers</div>
+    <div class="line"><span class="rr">R07</span>timers run hourly at most</div>
+    <div class="line"><span class="rr">R08</span>repeat jobs go to a fresh bot</div>
+    <div class="line"><span class="rr">R09</span>fixed steps become scripts</div>
+    <div class="line"><span class="rr">R10</span>second mistake: fix the source, not the reply</div>
+    <div class="line"><span class="rr">R11</span>no proof, not done; mark what was not checked</div>
+    <div class="line"><span class="rr">R12</span>every Monday, check the other bots and suggest fixes</div>
+  </div>
+</div>
+
+<footer>
+  <span><b>Proof rule:</b> done = file, link, test output or screenshot — opened, not assumed</span>
+  <span><b>Never:</b> a 429 checkpoint is not a pass; unsourced claims are not trends</span>
+</footer>
+
+<script>
+  const cards = [document.getElementById('c1'), document.getElementById('c2')];
+  function run(card, offset) {
+    const steps = [...card.querySelectorAll('.step')];
+    const tick = () => {
+      steps.forEach((s, i) => setTimeout(() => s.classList.add('lit'), i * 300));
+      setTimeout(() => steps.forEach(s => s.classList.remove('lit')), steps.length * 300 + 2400);
+    };
+    setTimeout(tick, offset);
+    setInterval(tick, steps.length * 300 + 3000);
+  }
+  run(cards[0], 150);
+  run(cards[1], 600);
+</script>
+</body>
+</html>
