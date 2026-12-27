@@ -15,8 +15,8 @@ python3 clarity.py --fixture sample-live-insights.json --out /tmp/out   # offlin
 ## Env
 
 - `CLARITY_API_TOKEN` — Clarity → Settings → Data Export → Generate new API token.
-  Read from the environment or `~/.hermes/.env` (or `--env-file PATH`).
-- No token currently configured: the report says **Not checked — CLARITY_API_TOKEN is not set**.
+  Read from the environment, then `~/.hermes/.env`, then `./.env` (or `--env-file PATH`).
+- `.env` is listed in `.gitignore`; never commit the token.
 
 ## Limits
 

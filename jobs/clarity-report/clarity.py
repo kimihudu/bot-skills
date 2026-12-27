@@ -84,44 +84,64 @@ def build_report(live, by_url, days, today):
     t0 = traffic[0] if traffic else {}
     sessions = as_int(find(t0, "totalSessionCount", "sessions"))
     bots = as_int(find(t0, "totalBotSessionCount", "botSessions"))
-    users = as_int(find(t0, "distantUserCount", "users", "totalUserCount"))
+    users = as_int(find(t0, "distinctUserCount", "distantUserCount", "users", "totalUserCount"))
     pps = find(t0, "PagesPerSessionPercentage", "pagesPerSession")
+    try:
+        pps_d = round(float(pps), 2) if pps is not None else None
+    except (TypeError, ValueError):
+        pps_d = pps
 
     pages = metric(by_url, "PopularPages") or metric(live, "PopularPages")
     dead = metric(by_url, "DeadClickCount") or metric(live, "DeadClickCount")
     rage = metric(by_url, "RageClickCount") or metric(live, "RageClickCount")
     scroll = metric(by_url, "ScrollDepth") or metric(live, "ScrollDepth")
 
-    def keyed(rows, dim_names=("URL", "Url", "url", "PageUrl", "pageUrl")):
+    def keyed(rows, dim_names=("Url", "URL", "url", "PageUrl", "pageUrl")):
         out = {}
         for r in rows:
             k = find(r, *dim_names) or "(unknown)"
             out[str(k)] = r
         return out
 
-    dead_k, rage_k, scroll_k, pages_k = keyed(dead), keyed(rage), keyed(scroll), keyed(pages)
+    pages_k = {str(find(r, "url", "Url", "URL")): r for r in pages if find(r, "url", "Url", "URL")}
+    traffic_by_url = metric(by_url, "Traffic")
+    traffic_k = keyed(traffic_by_url if traffic_by_url else traffic)
+    dead_k, rage_k, scroll_k = keyed(dead), keyed(rage), keyed(scroll)
+    quick_k = keyed(metric(by_url, "QuickbackClick"))
+    engage_k = keyed(metric(by_url, "EngagementTime"))
 
     def page_rows():
-        urls = list(pages_k.keys()) or list(dead_k.keys()) or list(scroll_k.keys())
+        urls = set(pages_k) | set(traffic_k) | set(dead_k) | set(scroll_k)
         rows = []
         for u in urls:
             p = pages_k.get(u, {})
+            t = traffic_k.get(u, {})
             d = dead_k.get(u, {})
             rg = rage_k.get(u, {})
             sc = scroll_k.get(u, {})
+            qk = quick_k.get(u, {})
+            en = engage_k.get(u, {})
             rows.append({
                 "url": u,
-                "page_views": as_int(find(p, "pageViews", "pageViewsCount", "views")),
-                "sessions": as_int(find(p, "sessions", "sessionCount")),
-                "dead_clicks": as_int(find(d, "deadClickCount", "totalDeadClickCount", "count")),
-                "rage_clicks": as_int(find(rg, "rageClickCount", "totalRageClickCount", "count")),
-                "scroll_depth": find(sc, "averageScrollDepth", "scrollDepth", "scrollDepthPercentage"),
+                "visits": as_int(find(p, "visitsCount", "visits", "pageViews")),
+                "sessions": as_int(find(t, "totalSessionCount", "sessionsCount", "sessions")),
+                "dead_clicks": as_int(find(d, "subTotal", "deadClickCount", "totalDeadClickCount")),
+                "dead_click_pct": find(d, "sessionsWithMetricPercentage"),
+                "rage_clicks": as_int(find(rg, "subTotal", "rageClickCount")),
+                "quickback": as_int(find(qk, "subTotal", "quickbackClick")),
+                "scroll_depth": find(sc, "averageScrollDepth", "scrollDepth"),
+                "active_seconds": find(en, "activeTime"),
             })
-        rows.sort(key=lambda r: (-r["page_views"], -r["dead_clicks"]))
+        rows.sort(key=lambda r: (-r["visits"], -r["dead_clicks"]))
         return rows
 
     rows = page_rows()
-    low = [r for r in rows if r["page_views"] and r["sessions"] < 5]
+    low = [r for r in rows if 0 < r["visits"] < 5]
+    sc_all = metric(live, "ScrollDepth")
+    en_all = metric(live, "EngagementTime")
+    sc0 = find(sc_all[0], "averageScrollDepth") if sc_all else None
+    en_a = find(en_all[0], "activeTime") if en_all else None
+    en_t = find(en_all[0], "totalTime") if en_all else None
 
     md = [f"# Clarity Report — {today}", "",
           f"Window: last {days} day(s) (Clarity API allows 1–3) · generated "
@@ -129,18 +149,20 @@ def build_report(live, by_url, days, today):
     md += ["## Traffic", "",
            f"- Sessions: **{sessions:,}** · bot sessions: **{bots:,}**",
            f"- Users (distinct): **{users:,}**",
-           f"- Pages per session: **{pps if pps is not None else 'n/a'}**", ""]
-    md += ["## Pages — traffic, dead clicks, rage clicks", "",
-           "| Page | Views | Sessions | Dead clicks | Rage clicks | Scroll depth |",
-           "|---|---|---|---|---|---|"]
+           f"- Pages per session: **{pps_d if pps_d is not None else 'n/a'}**",
+           f"- Avg scroll depth: **{sc0 if sc0 is not None else '—'}%** · active time "
+           f"{en_a if en_a is not None else '—'}s of {en_t if en_t is not None else '—'}s", ""]
+    md += ["## Pages — visits, dead clicks, rage clicks", "",
+           "| Page | Visits | Sessions | Dead clicks | Rage clicks | Quickback | Scroll depth |",
+           "|---|---|---|---|---|---|---|"]
     for r in rows[:25]:
-        md.append(f"| {r['url']} | {r['page_views']:,} | {r['sessions']:,} | "
-                  f"{r['dead_clicks']:,} | {r['rage_clicks']:,} | "
+        md.append(f"| {r['url']} | {r['visits']:,} | {r['sessions']:,} | "
+                  f"{r['dead_clicks']:,} | {r['rage_clicks']:,} | {r['quickback']:,} | "
                   f"{r['scroll_depth'] if r['scroll_depth'] is not None else '—'} |")
     if not rows:
-        md.append("| (no page rows returned) | | | | | |")
-    md += ["", "## Low-traffic pages (under 5 sessions, but viewed)", ""]
-    md += [f"- {r['url']} — {r['page_views']} views, {r['sessions']} sessions" for r in low] or ["- none"]
+        md.append("| (no page rows returned) | | | | | | |")
+    md += ["", "## Low-traffic pages (under 5 visits)", ""]
+    md += [f"- {r['url']} — {r['visits']} visits, {r['sessions']} sessions" for r in low] or ["- none"]
     md += ["", "## Dead clicks — what to fix", ""]
     dead_rows = [r for r in rows if r["dead_clicks"] > 0]
     md += [f"- **{r['url']}** — {r['dead_clicks']} dead clicks, {r['rage_clicks']} rage clicks"
@@ -175,6 +197,8 @@ def main():
         live, by_url = fx.get("live", []), fx.get("url", [])
     else:
         load_env_file(args.env_file)
+        if not os.environ.get("CLARITY_API_TOKEN"):
+            load_env_file(".env")
         token = os.environ.get("CLARITY_API_TOKEN", "").strip()
         if not token:
             md = [f"# Clarity Report — {today}", "",
