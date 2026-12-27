@@ -8,6 +8,8 @@
 | gmb-daily-audit | seo | Daily Google Business Profile audit (needs Google API key) |
 | daily-trend-research | default | Daily trend report with social, product and service ideas |
 
+Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check products`, `Clarity report`, `Trends`, or `GBP check` in chat.
+
 ## Reports
 
 - `2026-12-27-pottery-art-trends.md` — daily trend research (pottery/art)

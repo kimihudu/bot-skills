@@ -1,0 +1,26 @@
+# Daily job menu
+
+Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/<job>/SKILL.md`), runs the steps, writes the report, and logs the run to `runs.jsonl`.
+
+| Callout | Job ID | What you get | Script | Latest report |
+|---|---|---|---|---|
+| `QA site` | qa-website | 404/5xx scan on all 3 homepages, image loads, Vaughan copy/slug bugs | browser (no script) | `jobs/qa-website/reports/2026-12-27-qa-recheck.md` |
+| `AEO check` | aeo-website-check | AEO + GBP scorecard for Brampton & Vaughan | `python3 jobs/aeo-gbp-grader/grader.py --config jobs/aeo-gbp-grader/locations.json --out jobs/aeo-gbp-grader/reports` | `jobs/aeo-gbp-grader/reports/2026-12-27/report.md` |
+| `Check products` | product-daily-audit | Price + product-info audit on both shops | `python3 jobs/product-audit/audit.py --config jobs/aeo-gbp-grader/locations.json --out jobs/product-audit/reports` | `jobs/product-audit/reports/2026-12-27/report.md` |
+| `Clarity report` | clarity-daily-report | Traffic, dead clicks, low-traffic pages | `python3 jobs/clarity-report/clarity.py --out jobs/clarity-report/reports --days 1` | `jobs/clarity-report/reports/2026-12-27/report.md` |
+| `Trends` | daily-trend-research | 5–7 pottery/art trends with social, product and service ideas | research (no script) | `2026-12-27-pottery-art-trends.md` |
+| `GBP check` | gmb-daily-audit | Google Business Profile NAP/hours/rating audit | needs `GOOGLE_MAPS_API_KEY` (not set) | not checked — key missing |
+
+## Phrases I also understand
+
+- `run all daily` — run the scripted jobs (AEO, products, Clarity) plus QA, log each, report paths.
+- `menu` / `jobs` — print this menu.
+- `token cost` — refresh `usage.json` with `python3 scripts/token_cost_report.py`.
+- `weekly review` — Monday review: broke / fixed / noisy / merge / one decision.
+
+## Rules
+
+- Check `routines.csv` for run frequency. Daily jobs listed there: qa-website, aeo-website-check, product-daily-audit, clarity-daily-report.
+- Nothing is scheduled in Hermes cron yet — these run when called.
+- Never treat a 429 (Vercel checkpoint) as a pass or a 404 — use a real browser.
+- Every run logs a row in `runs.jsonl` with its report path, then commits and pushes.
