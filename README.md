@@ -12,3 +12,4 @@
 ## Jobs
 
 - `jobs/local-seo-gbp-grader/` — Local SEO & GBP Grader (PRD + Phase 1 CLI)
+- `jobs/qa-website/` — QA website, report the bug (request + links to skill and last report)
