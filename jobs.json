@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "id": "qa-website",
+      "name": "QA website",
+      "report": "jobs/qa-website/reports/2026-12-27-qa-report.md"
+    },
+    {
+      "id": "aeo-website-check",
+      "name": "AEO & GBP Grader",
+      "report": "jobs/aeo-gbp-grader/reports/2026-12-27/report.md"
+    },
+    {
+      "id": "daily-trend-research",
+      "name": "Daily trend research",
+      "report": "2026-12-27-pottery-art-trends.md"
+    }
+  ]
+}

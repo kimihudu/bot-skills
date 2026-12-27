@@ -57,6 +57,23 @@
   .rulebook .line { font-size: 10.8px; color: #94a3b8; }
   .rulebook .rr { color: #60a5fa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; margin-right: 5px; }
 
+  .jobsbox { background: #111720; border: 1px solid #1e293b; border-radius: 14px; padding: 12px 16px 14px; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { background: #0d131b; border: 1px solid #223042; color: #cbd5e1; font-size: 11.5px; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+  .tab.active { border-color: #3b82f6; color: #fff; background: #1d4ed8; }
+  .jobmeta { font-size: 11px; color: #8b98a5; margin-bottom: 8px; display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+  .jobmeta a { color: #60a5fa; text-decoration: none; }
+  .report { background: #0d131b; border: 1px solid #1e293b; border-radius: 10px; padding: 12px 14px; max-height: 340px; overflow: auto; font-size: 12px; line-height: 1.5; color: #dbe4ee; }
+  .report h1 { font-size: 16px; margin: 0 0 8px; }
+  .report h2 { font-size: 13.5px; margin: 14px 0 6px; color: #93c5fd; }
+  .report h3 { font-size: 12.5px; margin: 12px 0 4px; }
+  .report p { margin: 5px 0; }
+  .report ul { margin: 5px 0 5px 18px; padding: 0; }
+  .report table { border-collapse: collapse; margin: 8px 0; font-size: 11px; }
+  .report td, .report th { border: 1px solid #223042; padding: 3px 7px; text-align: left; }
+  .report code { background: #1e293b; padding: 1px 4px; border-radius: 4px; font-size: 11px; }
+  .report hr { border: 0; border-top: 1px solid #1e293b; margin: 10px 0; }
+
   .livelog { background: #0f141c; border: 1px solid #1e293b; border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
   .logrows { display: flex; flex-direction: column; gap: 4px; }
   .logrow { display: flex; gap: 10px; align-items: center; font-size: 11px; color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; flex-wrap: nowrap; white-space: nowrap; }
@@ -81,6 +98,13 @@
   </div>
   <div class="live"><span class="dot"></span> running</div>
 </header>
+
+<section class="jobsbox" id="jobsbox">
+  <div class="label">JOBS — LATEST REPORT</div>
+  <div class="tabs" id="jobtabs"></div>
+  <div class="jobmeta" id="jobmeta">loading…</div>
+  <div class="report" id="jobreport"></div>
+</section>
 
 <div class="label">TEAM — SIX SEATS</div>
 <div class="roster">
@@ -251,6 +275,80 @@
   }
   loadLog();
   setInterval(loadLog, 30000);
+
+  const RAW = "https://raw.githubusercontent.com/kimihudu/bot-skills/main/";
+  async function rawText(url) {
+    const r = await fetch(url + "?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function inline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                 .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function md(src) {
+    const out = []; let list = false; let table = false;
+    const closeList = () => { if (list) { out.push("</ul>"); list = false; } };
+    const closeTable = () => { if (table) { out.push("</table>"); table = false; } };
+    for (const raw of src.split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) { closeList(); closeTable(); continue; }
+      if (line.startsWith("|")) {
+        closeList();
+        const cells = line.replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+        if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+        if (!table) { table = true; out.push("<table><tr>" + cells.map(c => "<th>" + inline(c) + "</th>").join("") + "</tr>"); }
+        else out.push("<tr>" + cells.map(c => "<td>" + inline(c) + "</td>").join("") + "</tr>");
+        continue;
+      }
+      closeTable();
+      const m = line.match(/^(#{1,4})\s+(.*)$/);
+      if (m) { closeList(); const n = m[1].length; out.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+      if (/^-{3,}$/.test(line)) { closeList(); out.push("<hr>"); continue; }
+      if (/^[-*]\s+/.test(line)) {
+        if (!list) { out.push("<ul>"); list = true; }
+        out.push("<li>" + inline(line.replace(/^[-*]\s+/, "")) + "</li>"); continue;
+      }
+      closeList(); out.push("<p>" + inline(line) + "</p>");
+    }
+    closeList(); closeTable();
+    return out.join("\n");
+  }
+
+  (async () => {
+    const tabs = document.getElementById("jobtabs");
+    const meta = document.getElementById("jobmeta");
+    const rep = document.getElementById("jobreport");
+    let jobs = [];
+    try { jobs = (JSON.parse(await rawText(RAW + "jobs.json"))).jobs || []; }
+    catch (e) { meta.textContent = "jobs.json unavailable — " + e.message; return; }
+    let runs = [];
+    try {
+      runs = (await rawText(RAW + "runs.jsonl")).split("\n").filter(Boolean).map(l => {
+        try { return JSON.parse(l); } catch (e) { return null; }
+      }).filter(Boolean);
+    } catch (e) { /* log optional */ }
+    const lastByTask = {};
+    runs.forEach(r => { lastByTask[r.task] = r; });
+
+    function select(job) {
+      [...tabs.children].forEach(t => t.classList.toggle("active", t.dataset.id === job.id));
+      const r = lastByTask[job.id];
+      meta.innerHTML = (r ? `<span class="badge ${r.result}">${r.result}</span> <span class="t">${(r.time || "").replace("T", " ").slice(0, 19)}</span> · bot <span class="b">${r.bot}</span> · ` : "") +
+        `<a href="https://github.com/kimihudu/bot-skills/blob/main/${job.report}" target="_blank">open on GitHub ↗</a>`;
+      rep.innerHTML = "loading…";
+      rawText(RAW + job.report).then(src => { rep.innerHTML = md(src); })
+        .catch(e => { rep.textContent = "report unavailable — " + e.message; });
+    }
+    jobs.forEach(job => {
+      const b = document.createElement("button");
+      b.className = "tab"; b.dataset.id = job.id; b.textContent = job.name;
+      b.onclick = () => select(job);
+      tabs.appendChild(b);
+    });
+    if (jobs.length) select(jobs[0]); else rep.textContent = "no jobs configured";
+  })();
 </script>
 </body>
 </html>
