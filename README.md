@@ -15,3 +15,7 @@
 
 - `jobs/aeo-gbp-grader/` — AEO & GBP Grader (PRD, skill, CLI, reports)
 - `jobs/qa-website/` — QA website, report the bug (request, skill, reports)
+
+## Usage
+
+`scripts/token_cost_report.py` reads the Hermes state DB and writes `usage.json` (today + last 7 days, tokens and estimated USD) for the graph header.
