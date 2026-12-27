@@ -2,14 +2,16 @@
 | Skill | Used by | What it does |
 |---|---|---|
 | qa-website | qa | Crawl homepages, check links/images, flag location copy bugs |
+| aeo-website-check | seo | Daily AEO + GBP scorecard for both studio sites |
 | daily-trend-research | default | Daily trend report with social, product and service ideas |
 
 ## Reports
 
 - `2026-12-27-pottery-art-trends.md` — daily trend research (pottery/art)
 - `jobs/qa-website/reports/2026-12-27-qa-report.md` — website QA pass
+- `jobs/aeo-gbp-grader/reports/2026-12-27/report.md` — AEO & GBP scorecard
 
 ## Jobs
 
-- `jobs/local-seo-gbp-grader/` — Local SEO & GBP Grader (PRD + Phase 1 CLI)
+- `jobs/aeo-gbp-grader/` — AEO & GBP Grader (PRD, skill, CLI, reports)
 - `jobs/qa-website/` — QA website, report the bug (request, skill, reports)

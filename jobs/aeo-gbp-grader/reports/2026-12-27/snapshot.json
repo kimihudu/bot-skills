@@ -1,0 +1,407 @@
+{
+  "generated_at": "2026-12-27T19:55:01+00:00",
+  "locations": {
+    "brampton": {
+      "label": "Downtown Brampton",
+      "url": "https://bra.happyhandspottery.ca/",
+      "score": 80.0,
+      "modules": {
+        "website": {
+          "earned": 21.0,
+          "measured": 25.0,
+          "score": 21.0,
+          "total": 25
+        },
+        "aeo": {
+          "earned": 11.0,
+          "measured": 15.0,
+          "score": 11.0,
+          "total": 15
+        }
+      },
+      "checks": [
+        {
+          "module": "website",
+          "id": "https",
+          "label": "HTTPS on every fetched page",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "viewport",
+          "label": "Mobile viewport meta",
+          "weight": 2,
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "title",
+          "label": "Homepage title tag (10\u201370 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "65 chars: \ud83d\udc34 Pottery & Art Classes in Downtown Brampton | Happy Hands Studio",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "meta_description",
+          "label": "Meta description (50\u2013160 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "160 chars",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "h1",
+          "label": "Exactly one H1 on the homepage",
+          "weight": 2,
+          "passed": true,
+          "detail": "1 H1: ['Happy Hands Pottery \u2014 pottery and art classes in Brampton']",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "alt_text",
+          "label": "Images carry alt text (\u226590%)",
+          "weight": 2,
+          "passed": true,
+          "detail": "172/173 images with alt",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "broken_links",
+          "label": "No broken links on crawled pages",
+          "weight": 4,
+          "passed": true,
+          "detail": "none (50 unchecked \u2014 429/errors)",
+          "priority": "High",
+          "fix": "Repair or redirect the failing internal links"
+        },
+        {
+          "module": "website",
+          "id": "schema_local",
+          "label": "LocalBusiness JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "Answer, ArtGallery, FAQPage, LocalBusiness, OpeningHoursSpecification, PostalAddress, Question, WebSite",
+          "priority": "High",
+          "fix": "Add LocalBusiness JSON-LD with name, address, phone, geo"
+        },
+        {
+          "module": "website",
+          "id": "schema_course",
+          "label": "Course JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Course schema to workshop/class pages"
+        },
+        {
+          "module": "website",
+          "id": "schema_event",
+          "label": "Event JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Event schema to event pages"
+        },
+        {
+          "module": "website",
+          "id": "cta",
+          "label": "Booking CTA present",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "aeo",
+          "id": "robots_ai",
+          "label": "robots.txt allows AI crawlers",
+          "weight": 4,
+          "passed": true,
+          "detail": "all allowed",
+          "priority": "High",
+          "fix": "Remove Disallow / rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended"
+        },
+        {
+          "module": "aeo",
+          "id": "llms_txt",
+          "label": "llms.txt present at site root",
+          "weight": 3,
+          "passed": false,
+          "detail": "404",
+          "priority": "Medium",
+          "fix": "Publish /llms.txt describing the studio and key pages"
+        },
+        {
+          "module": "aeo",
+          "id": "faq_schema",
+          "label": "FAQPage / HowTo JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "FAQPage",
+          "priority": "High",
+          "fix": "Add FAQPage JSON-LD to the class/workshop pages"
+        },
+        {
+          "module": "aeo",
+          "id": "question_headings",
+          "label": "Question-style H2/H3 headings (\u22652)",
+          "weight": 2,
+          "passed": true,
+          "detail": "4 question headings: ['Have a question?', 'Why Choose Happy Hands Pottery and Art Studio?']",
+          "priority": "Medium",
+          "fix": "Rewrite section headings as real questions"
+        },
+        {
+          "module": "aeo",
+          "id": "sameas",
+          "label": "sameAs links in JSON-LD",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add sameAs URLs (GBP, Instagram, Facebook) to the Organization/LocalBusiness schema"
+        },
+        {
+          "module": "aeo",
+          "id": "freshness",
+          "label": "dateModified / datePublished in JSON-LD",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Add dateModified/datePublished to the structured data"
+        }
+      ],
+      "notes": [
+        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+      ],
+      "crawl": {
+        "pages": 11,
+        "links_checked": 60,
+        "blocked": null
+      }
+    },
+    "vaughan": {
+      "label": "Vaughan VMC",
+      "url": "https://vau.happyhandspottery.ca/",
+      "score": 80.0,
+      "modules": {
+        "website": {
+          "earned": 21.0,
+          "measured": 25.0,
+          "score": 21.0,
+          "total": 25
+        },
+        "aeo": {
+          "earned": 11.0,
+          "measured": 15.0,
+          "score": 11.0,
+          "total": 15
+        }
+      },
+      "checks": [
+        {
+          "module": "website",
+          "id": "https",
+          "label": "HTTPS on every fetched page",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "viewport",
+          "label": "Mobile viewport meta",
+          "weight": 2,
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "title",
+          "label": "Homepage title tag (10\u201370 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "61 chars: \ud83d\udc34 Pottery & Art Classes in Vaughan (VMC) | Happy Hands Studio",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "meta_description",
+          "label": "Meta description (50\u2013160 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "152 chars",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "h1",
+          "label": "Exactly one H1 on the homepage",
+          "weight": 2,
+          "passed": true,
+          "detail": "1 H1: ['Happy Hands Pottery \u2014 pottery and art classes in Vaughan']",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "alt_text",
+          "label": "Images carry alt text (\u226590%)",
+          "weight": 2,
+          "passed": true,
+          "detail": "117/120 images with alt",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "broken_links",
+          "label": "No broken links on crawled pages",
+          "weight": 4,
+          "passed": true,
+          "detail": "none (40 unchecked \u2014 429/errors)",
+          "priority": "High",
+          "fix": "Repair or redirect the failing internal links"
+        },
+        {
+          "module": "website",
+          "id": "schema_local",
+          "label": "LocalBusiness JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "Answer, ArtGallery, FAQPage, LocalBusiness, OpeningHoursSpecification, PostalAddress, Question, WebSite",
+          "priority": "High",
+          "fix": "Add LocalBusiness JSON-LD with name, address, phone, geo"
+        },
+        {
+          "module": "website",
+          "id": "schema_course",
+          "label": "Course JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Course schema to workshop/class pages"
+        },
+        {
+          "module": "website",
+          "id": "schema_event",
+          "label": "Event JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Event schema to event pages"
+        },
+        {
+          "module": "website",
+          "id": "cta",
+          "label": "Booking CTA present",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "aeo",
+          "id": "robots_ai",
+          "label": "robots.txt allows AI crawlers",
+          "weight": 4,
+          "passed": true,
+          "detail": "all allowed",
+          "priority": "High",
+          "fix": "Remove Disallow / rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended"
+        },
+        {
+          "module": "aeo",
+          "id": "llms_txt",
+          "label": "llms.txt present at site root",
+          "weight": 3,
+          "passed": false,
+          "detail": "404",
+          "priority": "Medium",
+          "fix": "Publish /llms.txt describing the studio and key pages"
+        },
+        {
+          "module": "aeo",
+          "id": "faq_schema",
+          "label": "FAQPage / HowTo JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "FAQPage",
+          "priority": "High",
+          "fix": "Add FAQPage JSON-LD to the class/workshop pages"
+        },
+        {
+          "module": "aeo",
+          "id": "question_headings",
+          "label": "Question-style H2/H3 headings (\u22652)",
+          "weight": 2,
+          "passed": true,
+          "detail": "4 question headings: ['Have a question?', 'Why Choose Happy Hands Pottery and Art Studio?']",
+          "priority": "Medium",
+          "fix": "Rewrite section headings as real questions"
+        },
+        {
+          "module": "aeo",
+          "id": "sameas",
+          "label": "sameAs links in JSON-LD",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add sameAs URLs (GBP, Instagram, Facebook) to the Organization/LocalBusiness schema"
+        },
+        {
+          "module": "aeo",
+          "id": "freshness",
+          "label": "dateModified / datePublished in JSON-LD",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Add dateModified/datePublished to the structured data"
+        }
+      ],
+      "notes": [
+        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+      ],
+      "crawl": {
+        "pages": 9,
+        "links_checked": 49,
+        "blocked": null
+      }
+    }
+  }
+}

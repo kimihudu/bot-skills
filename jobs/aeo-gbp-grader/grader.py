@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -50,6 +51,7 @@ class PageParser(HTMLParser):
         self.title = ""
         self.meta = {}
         self.h1s = []
+        self.h2h3 = []
         self.imgs = []
         self.links = []
         self.jsonld = []
@@ -57,6 +59,8 @@ class PageParser(HTMLParser):
         self._in_title = False
         self._in_h1 = False
         self._h1buf = []
+        self._in_h = False
+        self._hbuf = []
         self._in_ld = False
         self._ldbuf = []
         self._skip = 0
@@ -68,6 +72,9 @@ class PageParser(HTMLParser):
         elif tag == "h1":
             self._in_h1 = True
             self._h1buf = []
+        elif tag in ("h2", "h3"):
+            self._in_h = True
+            self._hbuf = []
         elif tag == "meta":
             key = (a.get("name") or a.get("property") or "").lower()
             if key:
@@ -89,6 +96,10 @@ class PageParser(HTMLParser):
             self._in_h1 = False
             self.h1s.append(" ".join("".join(self._h1buf).split()))
             self._h1buf = []
+        elif tag in ("h2", "h3") and self._in_h:
+            self._in_h = False
+            self.h2h3.append(" ".join("".join(self._hbuf).split()))
+            self._hbuf = []
         elif tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
             if tag == "script" and self._in_ld:
@@ -101,6 +112,8 @@ class PageParser(HTMLParser):
             self.title += data
         elif self._in_h1:
             self._h1buf.append(data)
+        elif self._in_h:
+            self._hbuf.append(data)
         elif self._in_ld:
             self._ldbuf.append(data)
         elif self._skip == 0:
@@ -191,8 +204,8 @@ def crawl(start, max_pages, max_links, timeout):
         p.feed(r["text"])
         pages.append({
             "url": url, "status": r["status"], "title": " ".join(p.title.split()),
-            "h1": p.h1s, "meta": p.meta, "imgs": p.imgs, "links": p.links,
-            "types": sorted(jsonld_types(p.jsonld)),
+            "h1": p.h1s, "h2h3": p.h2h3, "meta": p.meta, "imgs": p.imgs, "links": p.links,
+            "types": sorted(jsonld_types(p.jsonld)), "jsonld": p.jsonld,
             "text": " ".join(" ".join(p.text).split()),
         })
         for href in p.links:
@@ -334,24 +347,71 @@ def score_website(col, crawl_data, psi_ok):
     return None
 
 
-def score_keywords(col, crawl_data, keywords):
+AI_BOTS = ("GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended")
+
+
+def _robots_blocks_ai(text):
+    """Return AI bots that are fully disallowed (User-agent: <bot> + Disallow: /)."""
+    blocked, current, disallow_all = [], set(), False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line or ":" not in line:
+            continue
+        key, val = [x.strip() for x in line.split(":", 1)]
+        k = key.lower()
+        if k == "user-agent":
+            if disallow_all and current:
+                blocked.extend(current)
+            current = {val} if val != "*" else set()
+            disallow_all = False
+        elif k == "disallow" and val == "/":
+            disallow_all = True
+    if disallow_all and current:
+        blocked.extend(current)
+    return sorted(set(b for b in blocked if b in AI_BOTS))
+
+
+def score_aeo(col, crawl_data, base_url, timeout):
     pages = crawl_data["pages"]
     if crawl_data["blocked"] or not pages:
         return f"Not checked — {('HTTP 429' if crawl_data['blocked'] else 'no pages')}"
-    home = pages[0]
-    title = home["title"].lower()
-    h1 = " ".join(home["h1"]).lower()
-    body = " ".join(p["text"] for p in pages).lower()
-    urls = [urlparse(p["url"]).path.lower() for p in pages]
-    for kw in keywords:
-        hints = SLUG_HINTS.get(kw, [kw.replace(" ", "-")])
-        col.add("keywords", f"kw_title_{kw}", f"'{kw}' in title or H1", 1,
-                kw in title or kw in h1)
-        col.add("keywords", f"kw_body_{kw}", f"'{kw}' in body copy", 1, kw in body)
-        col.add("keywords", f"kw_page_{kw}", f"Dedicated page for '{kw}'", 0.5,
-                any(any(h in u for h in hints) for u in urls),
-                priority="Medium", fix=f"Create a dedicated landing page for '{kw}'",
-                detail="matched slug" if any(any(h in u for h in hints) for u in urls) else "no matching URL")
+    all_types = set(t for p in pages for t in p["types"])
+    jsonld_text = " ".join(" ".join(p.get("jsonld", [])) for p in pages)
+    questions = [h for p in pages for h in p.get("h2h3", []) if h.strip().endswith("?")]
+
+    rb = fetch(urljoin(base_url, "/robots.txt"), timeout)
+    if rb["status"] in (200, 404):
+        if rb["status"] == 404:
+            col.add("aeo", "robots_ai", "robots.txt allows AI crawlers", 4, True,
+                    detail="no robots.txt — all allowed")
+        else:
+            blocked = _robots_blocks_ai(rb["text"])
+            col.add("aeo", "robots_ai", "robots.txt allows AI crawlers", 4, not blocked,
+                    detail=("blocked: " + ", ".join(blocked)) if blocked else "all allowed",
+                    priority="High",
+                    fix="Remove Disallow / rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended")
+
+    ll = fetch(urljoin(base_url, "/llms.txt"), timeout)
+    if ll["status"] in (200, 404):
+        col.add("aeo", "llms_txt", "llms.txt present at site root", 3,
+                ll["status"] == 200 and bool(ll["text"].strip()),
+                detail=(ll["text"].strip()[:80] if ll["status"] == 200 else "404"),
+                priority="Medium", fix="Publish /llms.txt describing the studio and key pages")
+
+    col.add("aeo", "faq_schema", "FAQPage / HowTo JSON-LD", 3,
+            bool(all_types & {"FAQPage", "HowTo"}), priority="High",
+            fix="Add FAQPage JSON-LD to the class/workshop pages",
+            detail=", ".join(sorted(all_types & {"FAQPage", "HowTo"})) or "none found")
+    col.add("aeo", "question_headings", "Question-style H2/H3 headings (≥2)", 2,
+            len(questions) >= 2, priority="Medium",
+            fix="Rewrite section headings as real questions",
+            detail=f"{len(questions)} question headings: {questions[:2]}")
+    col.add("aeo", "sameas", "sameAs links in JSON-LD", 2,
+            '"sameas"' in jsonld_text.lower(), priority="Medium",
+            fix="Add sameAs URLs (GBP, Instagram, Facebook) to the Organization/LocalBusiness schema")
+    col.add("aeo", "freshness", "dateModified / datePublished in JSON-LD", 1,
+            bool(re.search(r"datemodified|datepublished", jsonld_text, re.I)),
+            priority="Low", fix="Add dateModified/datePublished to the structured data")
     return None
 
 
@@ -516,7 +576,7 @@ def main():
 
     cfg = json.load(open(args.config))
     weights = cfg.get("scoring", {"gbp": 30, "website": 25, "competitors": 20,
-                                  "keywords": 15, "reviews": 10})
+                                  "aeo": 15, "reviews": 10})
     crawl_cfg = cfg.get("crawl", {})
     max_pages = crawl_cfg.get("max_pages", 12)
     max_links = crawl_cfg.get("max_link_checks", 60)
@@ -530,7 +590,7 @@ def main():
     os.makedirs(outdir, exist_ok=True)
 
     snapshot = {"generated_at": now.isoformat(timespec="seconds"), "locations": {}}
-    md = [f"# Local SEO & GBP Grader — {stamp}", "",
+    md = [f"# AEO & GBP Grader — {stamp}", "",
           f"Config: `{args.config}` · Places/PSI key: "
           f"{'present' if api_key else 'absent (modules marked Not checked)'}", ""]
     md += ["## Scorecard", "", "| Location | Score |", "|---|---|"]
@@ -543,9 +603,9 @@ def main():
         n = score_website(col, cd, None)
         if n:
             notes.append(f"website — {n}")
-        n = score_keywords(col, cd, loc.get("keywords", []))
+        n = score_aeo(col, cd, loc["url"], timeout)
         if n:
-            notes.append(f"keywords — {n}")
+            notes.append(f"aeo — {n}")
 
         place = None
         if api_key and not args.no_places:
