@@ -24,7 +24,11 @@ appears automatically on the next run under `## Change since <date>`).
 | website | 25 | HTTPS, viewport, title, meta description, single H1, alt text, broken links, LocalBusiness/Course/Event JSON-LD, booking CTA, PSI LCP/CLS/TBT |
 | competitors | 20 | top-5 Places results per query: studio rank, rating and review count vs best |
 | keywords | 15 | 6 terms × (title/H1 +1, body +0.5, dedicated landing page +1) |
+| aeo | 15 | robots.txt allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended), llms.txt, FAQPage/HowTo JSON-LD, question headings, sameAs, dateModified |
 | reviews | 10 | rating ≥ 4.5, count ≥ 100, review velocity (from returned reviews), review text + themes |
+
+PRD modules total 100; the AEO extension adds 15 → 115 available points. The Online Health
+Score is normalised to /100 over whatever was measured.
 
 ## Env
 

@@ -2,8 +2,10 @@
 """Happy Hands Local SEO & GBP Grader (v1).
 
 Config-driven CLI: scans each studio's website, optionally Google Places (New) and
-PageSpeed Insights, scores five modules (GBP 30, Website 25, Competitors 20,
-Keywords 15, Reviews 10) and writes a Markdown report plus a JSON snapshot.
+PageSpeed Insights, scores five PRD modules (GBP 30, Website 25, Competitors 20,
+Keywords 15, Reviews 10) plus an AEO extension (15) and writes a Markdown report
+plus a JSON snapshot. The Online Health Score is normalised to 100 over whatever
+was measured.
 
 Usage:
   python3 grader.py --config locations.json --out reports
@@ -413,6 +415,76 @@ def score_keywords(col, crawl_data, loc):
     return None
 
 
+AI_BOTS = ("GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended")
+
+
+def _robots_blocks_ai(text):
+    """Return AI bots that are fully disallowed (User-agent: <bot> + Disallow: /)."""
+    blocked, current, disallow_all = [], set(), False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line or ":" not in line:
+            continue
+        key, val = [x.strip() for x in line.split(":", 1)]
+        k = key.lower()
+        if k == "user-agent":
+            if disallow_all and current:
+                blocked.extend(current)
+            current = {val} if val != "*" else set()
+            disallow_all = False
+        elif k == "disallow" and val == "/":
+            disallow_all = True
+    if disallow_all and current:
+        blocked.extend(current)
+    return sorted(set(b for b in blocked if b in AI_BOTS))
+
+
+def score_aeo(col, crawl_data, base_url, timeout):
+    """AEO extension (15 pts) — AI-crawler access, llms.txt, FAQ/HowTo schema, question headings,
+    sameAs, freshness."""
+    pages = crawl_data["pages"]
+    if crawl_data["blocked"] or not pages:
+        return f"Not checked — {('HTTP 429' if crawl_data['blocked'] else 'no pages')}"
+    all_types = set(t for p in pages for t in p["types"])
+    jsonld_text = " ".join(" ".join(p.get("jsonld", [])) for p in pages)
+    questions = [h for p in pages for h in p.get("h2h3", []) if h.strip().endswith("?")]
+
+    rb = fetch(urljoin(base_url, "/robots.txt"), timeout)
+    if rb["status"] in (200, 404):
+        if rb["status"] == 404:
+            col.add("aeo", "robots_ai", "robots.txt allows AI crawlers", 4, True,
+                    detail="no robots.txt — all allowed")
+        else:
+            blocked = _robots_blocks_ai(rb["text"])
+            col.add("aeo", "robots_ai", "robots.txt allows AI crawlers", 4, not blocked,
+                    detail=("blocked: " + ", ".join(blocked)) if blocked else "all allowed",
+                    priority="High",
+                    fix="Remove Disallow / rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended")
+
+    ll = fetch(urljoin(base_url, "/llms.txt"), timeout)
+    if ll["status"] in (200, 404):
+        col.add("aeo", "llms_txt", "llms.txt present at site root", 3,
+                ll["status"] == 200 and bool(ll["text"].strip()),
+                detail=(ll["text"].strip()[:80] if ll["status"] == 200 else "404"),
+                priority="Medium", fix="Publish /llms.txt describing the studio and key pages")
+
+    col.add("aeo", "faq_schema", "FAQPage / HowTo JSON-LD", 3,
+            bool(all_types & {"FAQPage", "HowTo"}), priority="High",
+            fix="Add FAQPage JSON-LD to the class/workshop pages",
+            detail=", ".join(sorted(all_types & {"FAQPage", "HowTo"})) or "none found")
+    col.add("aeo", "question_headings", "Question-style H2/H3 headings (≥2)", 2,
+            len(questions) >= 2, priority="Medium",
+            fix="Rewrite section headings as real questions",
+            detail=f"{len(questions)} question headings: {questions[:2]}")
+    col.add("aeo", "sameas", "sameAs links in JSON-LD", 2,
+            '"sameas"' in jsonld_text.lower(), priority="Medium",
+            fix="Add sameAs URLs (GBP, Instagram, Facebook) to the Organization/LocalBusiness schema")
+    col.add("aeo", "freshness", "dateModified / datePublished in JSON-LD", 1,
+            bool(re.search(r"datemodified|datepublished", jsonld_text, re.I)),
+            priority="Low", fix="Add dateModified/datePublished to the structured data")
+    return None
+
+
 def score_gbp(col, loc, place, api_ok):
     if api_ok is None:
         return "Not checked — no GOOGLE_MAPS_API_KEY"
@@ -629,7 +701,7 @@ def main():
 
     cfg = json.load(open(args.config))
     weights = cfg.get("scoring", {"gbp": 30, "website": 25, "competitors": 20,
-                                  "keywords": 15, "reviews": 10})
+                                  "keywords": 15, "aeo": 15, "reviews": 10})
     crawl_cfg = cfg.get("crawl", {})
     max_pages = crawl_cfg.get("max_pages", 12)
     max_links = crawl_cfg.get("max_link_checks", 60)
@@ -670,6 +742,10 @@ def main():
         notes.append("keywords — GBP services list not checked "
                      "(Places API (New) does not expose GBP services)")
         notes.append(f"keywords — landing-page evidence covers {len(cd['pages'])} crawled pages only")
+
+        n = score_aeo(col, cd, loc["url"], timeout)
+        if n:
+            notes.append(f"aeo — {n}")
 
         place = None
         if api_key and not args.no_places:

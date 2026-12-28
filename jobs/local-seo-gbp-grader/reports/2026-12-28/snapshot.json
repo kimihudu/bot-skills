@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T14:44:58+00:00",
+  "generated_at": "2026-12-28T14:48:45+00:00",
   "locations": {
     "brampton": {
       "label": "Downtown Brampton",
       "url": "https://bra.happyhandspottery.ca/",
-      "score": 72.5,
+      "score": 72.7,
       "modules": {
         "website": {
           "earned": 21.0,
@@ -16,6 +16,12 @@
           "earned": 8.0,
           "measured": 15.0,
           "score": 8.0,
+          "total": 15
+        },
+        "aeo": {
+          "earned": 11.0,
+          "measured": 15.0,
+          "score": 11.0,
           "total": 15
         }
       },
@@ -309,6 +315,66 @@
           "detail": "",
           "priority": "High",
           "fix": "Create a dedicated landing page whose URL names 'gift cards'"
+        },
+        {
+          "module": "aeo",
+          "id": "robots_ai",
+          "label": "robots.txt allows AI crawlers",
+          "weight": 4,
+          "passed": true,
+          "detail": "all allowed",
+          "priority": "High",
+          "fix": "Remove Disallow / rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended"
+        },
+        {
+          "module": "aeo",
+          "id": "llms_txt",
+          "label": "llms.txt present at site root",
+          "weight": 3,
+          "passed": false,
+          "detail": "404",
+          "priority": "Medium",
+          "fix": "Publish /llms.txt describing the studio and key pages"
+        },
+        {
+          "module": "aeo",
+          "id": "faq_schema",
+          "label": "FAQPage / HowTo JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "FAQPage",
+          "priority": "High",
+          "fix": "Add FAQPage JSON-LD to the class/workshop pages"
+        },
+        {
+          "module": "aeo",
+          "id": "question_headings",
+          "label": "Question-style H2/H3 headings (\u22652)",
+          "weight": 2,
+          "passed": true,
+          "detail": "4 question headings: ['Have a question?', 'Why Choose Happy Hands Pottery and Art Studio?']",
+          "priority": "Medium",
+          "fix": "Rewrite section headings as real questions"
+        },
+        {
+          "module": "aeo",
+          "id": "sameas",
+          "label": "sameAs links in JSON-LD",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add sameAs URLs (GBP, Instagram, Facebook) to the Organization/LocalBusiness schema"
+        },
+        {
+          "module": "aeo",
+          "id": "freshness",
+          "label": "dateModified / datePublished in JSON-LD",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Add dateModified/datePublished to the structured data"
         }
       ],
       "notes": [
@@ -330,7 +396,7 @@
     "vaughan": {
       "label": "Vaughan VMC",
       "url": "https://vau.happyhandspottery.ca/",
-      "score": 68.8,
+      "score": 70.0,
       "modules": {
         "website": {
           "earned": 21.0,
@@ -342,6 +408,12 @@
           "earned": 6.5,
           "measured": 15.0,
           "score": 6.5,
+          "total": 15
+        },
+        "aeo": {
+          "earned": 11.0,
+          "measured": 15.0,
+          "score": 11.0,
           "total": 15
         }
       },
@@ -635,6 +707,66 @@
           "detail": "",
           "priority": "High",
           "fix": "Create a dedicated landing page whose URL names 'gift cards'"
+        },
+        {
+          "module": "aeo",
+          "id": "robots_ai",
+          "label": "robots.txt allows AI crawlers",
+          "weight": 4,
+          "passed": true,
+          "detail": "all allowed",
+          "priority": "High",
+          "fix": "Remove Disallow / rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended"
+        },
+        {
+          "module": "aeo",
+          "id": "llms_txt",
+          "label": "llms.txt present at site root",
+          "weight": 3,
+          "passed": false,
+          "detail": "404",
+          "priority": "Medium",
+          "fix": "Publish /llms.txt describing the studio and key pages"
+        },
+        {
+          "module": "aeo",
+          "id": "faq_schema",
+          "label": "FAQPage / HowTo JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "FAQPage",
+          "priority": "High",
+          "fix": "Add FAQPage JSON-LD to the class/workshop pages"
+        },
+        {
+          "module": "aeo",
+          "id": "question_headings",
+          "label": "Question-style H2/H3 headings (\u22652)",
+          "weight": 2,
+          "passed": true,
+          "detail": "4 question headings: ['Have a question?', 'Why Choose Happy Hands Pottery and Art Studio?']",
+          "priority": "Medium",
+          "fix": "Rewrite section headings as real questions"
+        },
+        {
+          "module": "aeo",
+          "id": "sameas",
+          "label": "sameAs links in JSON-LD",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add sameAs URLs (GBP, Instagram, Facebook) to the Organization/LocalBusiness schema"
+        },
+        {
+          "module": "aeo",
+          "id": "freshness",
+          "label": "dateModified / datePublished in JSON-LD",
+          "weight": 1,
+          "passed": false,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Add dateModified/datePublished to the structured data"
         }
       ],
       "notes": [

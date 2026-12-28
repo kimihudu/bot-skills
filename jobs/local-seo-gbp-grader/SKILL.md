@@ -1,7 +1,7 @@
 # local-seo-gbp-grader
 When:  monthly (PRD), or on request — "run the local SEO grader" / "score the studios"
 Steps:
- 1. Read locations.json (NAP, URLs, queries, keywords, scoring weights).
+ 1. Read locations.json (NAP, URLs, queries, keywords, scoring weights incl. aeo).
  2. Run: python3 jobs/local-seo-gbp-grader/grader.py --config jobs/local-seo-gbp-grader/locations.json --out jobs/local-seo-gbp-grader/reports
  3. If the crawl returns 429 (Vercel checkpoint), capture the studio pages with a real browser into an HTML cache and rerun with --html-cache <dir>.
  4. Open reports/<date>/report.md + snapshot.json: check the scorecard, the Actions list (High/Medium/Low), the competitor table and the change-since-previous line.

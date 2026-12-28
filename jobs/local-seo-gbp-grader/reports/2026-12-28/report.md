@@ -6,14 +6,14 @@ Config: `locations.json` · Places/PSI key: absent (modules marked Not checked)
 
 | Location | Score |
 |---|---|
-| Downtown Brampton | 72.5 / 100 |
-| Vaughan VMC | 68.8 / 100 |
+| Downtown Brampton | 72.7 / 100 |
+| Vaughan VMC | 70 / 100 |
 
 ---
 
 ## Downtown Brampton
 
-**Online Health Score: 72.5 / 100** (measured on 40 of 100 points)
+**Online Health Score: 72.7 / 100** (measured on 55 of 115 points)
 
 | Module | Score | Max | Measured |
 |---|---|---|---|
@@ -21,6 +21,7 @@ Config: `locations.json` · Places/PSI key: absent (modules marked Not checked)
 | website | 21 | 25 | 25/25 |
 | competitors | — | 20 | not checked |
 | keywords | 8 | 15 | 15/15 |
+| aeo | 11 | 15 | 15/15 |
 | reviews | — | 10 | not checked |
 
 Not checked:
@@ -62,6 +63,12 @@ Not checked:
 - [ ] (keywords) 'gift cards' in a page title or H1
 - [x] (keywords) 'gift cards' in body copy
 - [ ] (keywords) Dedicated landing page for 'gift cards'
+- [x] (aeo) robots.txt allows AI crawlers — all allowed
+- [ ] (aeo) llms.txt present at site root — 404
+- [x] (aeo) FAQPage / HowTo JSON-LD — FAQPage
+- [x] (aeo) Question-style H2/H3 headings (≥2) — 4 question headings: ['Have a question?', 'Why Choose Happy Hands Pottery and Art Studio?']
+- [x] (aeo) sameAs links in JSON-LD
+- [ ] (aeo) dateModified / datePublished in JSON-LD
 
 ### Actions
 
@@ -74,12 +81,14 @@ Not checked:
 - **Medium** — 'watercolour' in a page title or H1. Work 'watercolour' into a page title or H1
 - **Medium** — 'date night' in a page title or H1. Work 'date night' into a page title or H1
 - **Medium** — 'gift cards' in a page title or H1. Work 'gift cards' into a page title or H1
+- **Medium** — llms.txt present at site root. Publish /llms.txt describing the studio and key pages
+- **Low** — dateModified / datePublished in JSON-LD. Add dateModified/datePublished to the structured data
 
 ---
 
 ## Vaughan VMC
 
-**Online Health Score: 68.8 / 100** (measured on 40 of 100 points)
+**Online Health Score: 70.0 / 100** (measured on 55 of 115 points)
 
 | Module | Score | Max | Measured |
 |---|---|---|---|
@@ -87,6 +96,7 @@ Not checked:
 | website | 21 | 25 | 25/25 |
 | competitors | — | 20 | not checked |
 | keywords | 6.5 | 15 | 15/15 |
+| aeo | 11 | 15 | 15/15 |
 | reviews | — | 10 | not checked |
 
 Not checked:
@@ -128,6 +138,12 @@ Not checked:
 - [ ] (keywords) 'gift cards' in a page title or H1
 - [x] (keywords) 'gift cards' in body copy
 - [ ] (keywords) Dedicated landing page for 'gift cards'
+- [x] (aeo) robots.txt allows AI crawlers — all allowed
+- [ ] (aeo) llms.txt present at site root — 404
+- [x] (aeo) FAQPage / HowTo JSON-LD — FAQPage
+- [x] (aeo) Question-style H2/H3 headings (≥2) — 4 question headings: ['Have a question?', 'Why Choose Happy Hands Pottery and Art Studio?']
+- [x] (aeo) sameAs links in JSON-LD
+- [ ] (aeo) dateModified / datePublished in JSON-LD
 
 ### Actions
 
@@ -141,7 +157,9 @@ Not checked:
 - **Medium** — 'kids art' in a page title or H1. Work 'kids art' into a page title or H1
 - **Medium** — 'date night' in a page title or H1. Work 'date night' into a page title or H1
 - **Medium** — 'gift cards' in a page title or H1. Work 'gift cards' into a page title or H1
+- **Medium** — llms.txt present at site root. Publish /llms.txt describing the studio and key pages
 - **Low** — 'date night' in body copy. Mention 'date night' in the page copy
+- **Low** — dateModified / datePublished in JSON-LD. Add dateModified/datePublished to the structured data
 
 ---
 
