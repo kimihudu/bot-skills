@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28T16:00:01+00:00",
+  "generated_at": "2026-12-28T16:15:01+00:00",
   "currency": "USD",
   "today": {
     "date": "2026-12-28",
-    "tokens": 71959965,
-    "input": 3356169,
-    "output": 340756,
-    "cache_read": 68263040,
+    "tokens": 76692308,
+    "input": 3662879,
+    "output": 367669,
+    "cache_read": 72661760,
     "cache_write": 0,
-    "cost_usd": 0.628018,
+    "cost_usd": 0.699435,
     "sessions": 2
   },
   "days": [
@@ -64,17 +64,17 @@
     },
     {
       "date": "2026-12-28",
-      "tokens": 71959965,
-      "input": 3356169,
-      "output": 340756,
-      "cache_read": 68263040,
+      "tokens": 76692308,
+      "input": 3662879,
+      "output": 367669,
+      "cache_read": 72661760,
       "cache_write": 0,
-      "cost_usd": 0.628018,
+      "cost_usd": 0.699435,
       "sessions": 2
     }
   ],
   "total": {
-    "tokens": 119131232,
-    "cost_usd": 0.908939
+    "tokens": 123863575,
+    "cost_usd": 0.980356
   }
 }
