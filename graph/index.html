@@ -389,7 +389,8 @@
     try {
       const u = JSON.parse(await rawText(RAW + "usage.json"));
       const t = u.today || {};
-      document.getElementById("heroDate").textContent = t.date || "";
+      const upd = u.generated_at ? " · updated " + u.generated_at.slice(11, 16) + " UTC" : "";
+      document.getElementById("heroDate").textContent = (t.date || "") + upd;
       document.getElementById("heroTokens").textContent = fmtTokens(t.tokens || 0);
       document.getElementById("heroCost").textContent = "$" + Number(t.cost_usd || 0).toFixed(2);
       document.getElementById("heroBreak").textContent =
