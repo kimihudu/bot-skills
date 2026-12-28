@@ -1,34 +1,54 @@
 {
+  "updated": "2026-12-28",
   "jobs": [
     {
       "id": "qa-website",
       "name": "QA website",
-      "report": "jobs/qa-website/reports/2026-12-27-qa-report.md"
+      "callout": "QA site",
+      "what": "404/5xx scan on all 3 homepages, image loads, Vaughan copy/slug bugs",
+      "report": "jobs/qa-website/reports/2026-12-27-qa-recheck.md"
     },
     {
-      "id": "aeo-website-check",
-      "name": "AEO & GBP Grader",
-      "report": "jobs/aeo-gbp-grader/reports/2026-12-27/report.md"
-    },
-    {
-      "id": "daily-trend-research",
-      "name": "Daily trend research",
-      "report": "2026-12-27-pottery-art-trends.md"
+      "id": "local-seo-gbp-grader",
+      "name": "Local SEO, GBP & AEO Grader",
+      "callout": "SEO grader",
+      "what": "0–100 score: GBP 30 · website 25 · competitors 20 · keywords 15 · AEO 15 · reviews 10 + prioritized fixes",
+      "report": "jobs/local-seo-gbp-grader/reports/2026-12-28/report.md"
     },
     {
       "id": "product-daily-audit",
       "name": "Product audit",
+      "callout": "Check products",
+      "what": "Price + product-info audit on both shops",
       "report": "jobs/product-audit/reports/2026-12-27/report.md"
     },
     {
       "id": "clarity-daily-report",
       "name": "Clarity report",
+      "callout": "Clarity report",
+      "what": "Traffic, dead clicks, low-traffic pages, scroll depth proxy",
       "report": "jobs/clarity-report/reports/2026-12-27/report.md"
     },
     {
-      "id": "local-seo-gbp-grader",
-      "name": "Local SEO, GBP & AEO Grader",
-      "report": "jobs/local-seo-gbp-grader/reports/2026-12-28/report.md"
+      "id": "daily-trend-research",
+      "name": "Daily trend research",
+      "callout": "Trends",
+      "what": "5–7 pottery/art trends with social, product and service ideas",
+      "report": "2026-12-27-pottery-art-trends.md"
+    },
+    {
+      "id": "aeo-website-check",
+      "name": "AEO & GBP Grader (legacy)",
+      "callout": "AEO check",
+      "what": "Earlier AEO-only variant — superseded by the SEO grader",
+      "report": "jobs/aeo-gbp-grader/reports/2026-12-27/report.md"
+    },
+    {
+      "id": "gmb-daily-audit",
+      "name": "GBP check",
+      "callout": "GBP check",
+      "what": "Now covered by the SEO grader GBP module (no separate report)",
+      "report": ""
     }
   ]
 }

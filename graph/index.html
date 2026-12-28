@@ -102,7 +102,7 @@
 <header>
   <div>
     <h1>GrokBot team — live graph preview</h1>
-    <div class="sub">six seats, one job each · daily tasks mapped to seats · 27 Dec 2026</div>
+    <div class="sub">six seats, one job each · daily tasks mapped to seats · 28 Dec 2026</div>
   </div>
   <div class="live"><span class="dot"></span> running</div>
 </header>
@@ -355,7 +355,14 @@
     function select(job) {
       [...tabs.children].forEach(t => t.classList.toggle("active", t.dataset.id === job.id));
       const r = lastByTask[job.id];
-      meta.innerHTML = (r ? `<span class="badge ${r.result}">${r.result}</span> <span class="t">${(r.time || "").replace("T", " ").slice(0, 19)}</span> · bot <span class="b">${r.bot}</span> · ` : "") +
+      const when = r ? `<span class="badge ${r.result}">${r.result}</span> <span class="t">${(r.time || "").replace("T", " ").slice(0, 19)}</span> · bot <span class="b">${r.bot}</span> · ` : "";
+      const call = job.callout ? `callout <span class="b">${job.callout}</span> · ` : "";
+      if (!job.report) {
+        meta.innerHTML = when + call;
+        rep.innerHTML = `<p>${job.what || "No report yet."}</p>`;
+        return;
+      }
+      meta.innerHTML = when + call +
         `<a href="https://github.com/kimihudu/bot-skills/blob/main/${job.report}" target="_blank">open on GitHub ↗</a>`;
       rep.innerHTML = "loading…";
       rawText(RAW + job.report).then(src => { rep.innerHTML = md(src); })
@@ -363,7 +370,8 @@
     }
     jobs.forEach(job => {
       const b = document.createElement("button");
-      b.className = "tab"; b.dataset.id = job.id; b.textContent = job.name;
+      b.className = "tab"; b.dataset.id = job.id; b.textContent = job.callout || job.name;
+      b.title = job.name + (job.what ? " — " + job.what : "");
       b.onclick = () => select(job);
       tabs.appendChild(b);
     });

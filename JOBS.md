@@ -9,7 +9,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 | `Check products` | product-daily-audit | Price + product-info audit on both shops | `python3 jobs/product-audit/audit.py --config jobs/aeo-gbp-grader/locations.json --out jobs/product-audit/reports` | `jobs/product-audit/reports/2026-12-27/report.md` |
 | `Clarity report` | clarity-daily-report | Traffic, dead clicks, low-traffic pages | `python3 jobs/clarity-report/clarity.py --out jobs/clarity-report/reports --days 1` | `jobs/clarity-report/reports/2026-12-27/report.md` |
 | `Trends` | daily-trend-research | 5–7 pottery/art trends with social, product and service ideas | research (no script) | `2026-12-27-pottery-art-trends.md` |
-| `GBP check` | gmb-daily-audit | Google Business Profile NAP/hours/rating audit | needs `GOOGLE_MAPS_API_KEY` (not set) | not checked — key missing |
+| `GBP check` | gmb-daily-audit | Google Business Profile NAP/hours/rating audit | covered by the SEO grader GBP module (key now set) | `jobs/local-seo-gbp-grader/reports/2026-12-28/report.md` |
 | `SEO grader` | local-seo-gbp-grader | 0–100 score: GBP, website, competitors, keywords, AEO, reviews + prioritized fixes | `python3 jobs/local-seo-gbp-grader/grader.py --config jobs/local-seo-gbp-grader/locations.json --out jobs/local-seo-gbp-grader/reports --html-cache /home/hermes/workspace/htmlcache` | `jobs/local-seo-gbp-grader/reports/2026-12-28/report.md` |
 
 ## Phrases I also understand
