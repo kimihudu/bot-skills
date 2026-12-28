@@ -1,0 +1,52 @@
+{
+  "brand": "Happy Hands Pottery & Art Studio",
+  "locations": [
+    {
+      "id": "brampton",
+      "label": "Downtown Brampton",
+      "url": "https://bra.happyhandspottery.ca/",
+      "nap": {
+        "name": "Happy Hands Pottery & Art Studio",
+        "street": "Unit 303, 57 Mill St N",
+        "city": "Brampton",
+        "region": "ON",
+        "postal": "L6X 1S9",
+        "phone": "647-482-4358",
+        "email": "info@happyhandspottery.ca"
+      },
+      "queries": ["pottery classes brampton", "art classes brampton", "paint night brampton"],
+      "keywords": ["pottery", "watercolour", "kids art", "date night", "team building", "gift cards"]
+    },
+    {
+      "id": "vaughan",
+      "label": "Vaughan VMC",
+      "url": "https://vau.happyhandspottery.ca/",
+      "nap": {
+        "name": "Happy Hands Pottery & Art Studio",
+        "street": "Unit 11, 201 Millway Ave",
+        "city": "Concord",
+        "region": "ON",
+        "postal": "L4K 5K8",
+        "phone": "437-747-6991",
+        "email": "vau.info@happyhandspottery.ca"
+      },
+      "queries": ["pottery classes vaughan", "paint night vaughan"],
+      "keywords": ["pottery", "watercolour", "kids art", "date night", "team building", "gift cards"]
+    }
+  ],
+  "crawl": {
+    "max_pages": 12,
+    "max_link_checks": 60,
+    "timeout_seconds": 20
+  },
+  "google": {
+    "api_key_env": "GOOGLE_MAPS_API_KEY"
+  },
+  "scoring": {
+    "gbp": 30,
+    "website": 25,
+    "competitors": 20,
+    "keywords": 15,
+    "reviews": 10
+  }
+}

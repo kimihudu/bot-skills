@@ -1,0 +1,657 @@
+{
+  "generated_at": "2026-12-28T14:44:58+00:00",
+  "locations": {
+    "brampton": {
+      "label": "Downtown Brampton",
+      "url": "https://bra.happyhandspottery.ca/",
+      "score": 72.5,
+      "modules": {
+        "website": {
+          "earned": 21.0,
+          "measured": 25.0,
+          "score": 21.0,
+          "total": 25
+        },
+        "keywords": {
+          "earned": 8.0,
+          "measured": 15.0,
+          "score": 8.0,
+          "total": 15
+        }
+      },
+      "checks": [
+        {
+          "module": "website",
+          "id": "https",
+          "label": "HTTPS on every fetched page",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "viewport",
+          "label": "Mobile viewport meta",
+          "weight": 2,
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "title",
+          "label": "Homepage title tag (10\u201370 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "65 chars: \ud83d\udc34 Pottery & Art Classes in Downtown Brampton | Happy Hands Studio",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "meta_description",
+          "label": "Meta description (50\u2013160 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "160 chars",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "h1",
+          "label": "Exactly one H1 on the homepage",
+          "weight": 2,
+          "passed": true,
+          "detail": "1 H1: ['Happy Hands Pottery \u2014 pottery and art classes in Brampton']",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "alt_text",
+          "label": "Images carry alt text (\u226590%)",
+          "weight": 2,
+          "passed": true,
+          "detail": "174/176 images with alt",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "broken_links",
+          "label": "No broken links on crawled pages",
+          "weight": 4,
+          "passed": true,
+          "detail": "none (47 unchecked \u2014 429/errors)",
+          "priority": "High",
+          "fix": "Repair or redirect the failing internal links"
+        },
+        {
+          "module": "website",
+          "id": "schema_local",
+          "label": "LocalBusiness JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "Answer, ArtGallery, FAQPage, LocalBusiness, OpeningHoursSpecification, PostalAddress, Question, WebSite",
+          "priority": "High",
+          "fix": "Add LocalBusiness JSON-LD with name, address, phone, geo"
+        },
+        {
+          "module": "website",
+          "id": "schema_course",
+          "label": "Course JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Course schema to workshop/class pages"
+        },
+        {
+          "module": "website",
+          "id": "schema_event",
+          "label": "Event JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Event schema to event pages"
+        },
+        {
+          "module": "website",
+          "id": "cta",
+          "label": "Booking CTA present",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_pottery_head",
+          "label": "'pottery' in a page title or H1",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'pottery' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_pottery_body",
+          "label": "'pottery' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'pottery' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_pottery_page",
+          "label": "Dedicated landing page for 'pottery'",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'pottery'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_watercolour_head",
+          "label": "'watercolour' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'watercolour' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_watercolour_body",
+          "label": "'watercolour' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'watercolour' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_watercolour_page",
+          "label": "Dedicated landing page for 'watercolour'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'watercolour'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_kids_art_head",
+          "label": "'kids art' in a page title or H1",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'kids art' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_kids_art_body",
+          "label": "'kids art' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'kids art' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_kids_art_page",
+          "label": "Dedicated landing page for 'kids art'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'kids art'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_date_night_head",
+          "label": "'date night' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'date night' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_date_night_body",
+          "label": "'date night' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'date night' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_date_night_page",
+          "label": "Dedicated landing page for 'date night'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'date night'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_team_building_head",
+          "label": "'team building' in a page title or H1",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'team building' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_team_building_body",
+          "label": "'team building' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'team building' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_team_building_page",
+          "label": "Dedicated landing page for 'team building'",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'team building'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_gift_cards_head",
+          "label": "'gift cards' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'gift cards' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_gift_cards_body",
+          "label": "'gift cards' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'gift cards' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_gift_cards_page",
+          "label": "Dedicated landing page for 'gift cards'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'gift cards'"
+        }
+      ],
+      "notes": [
+        "website \u2014 Core Web Vitals not checked (needs GOOGLE_MAPS_API_KEY for PageSpeed)",
+        "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
+        "keywords \u2014 landing-page evidence covers 12 crawled pages only",
+        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+      ],
+      "competitors": {},
+      "reviews": {},
+      "crawl": {
+        "pages": 12,
+        "links_checked": 60,
+        "blocked": null
+      }
+    },
+    "vaughan": {
+      "label": "Vaughan VMC",
+      "url": "https://vau.happyhandspottery.ca/",
+      "score": 68.8,
+      "modules": {
+        "website": {
+          "earned": 21.0,
+          "measured": 25.0,
+          "score": 21.0,
+          "total": 25
+        },
+        "keywords": {
+          "earned": 6.5,
+          "measured": 15.0,
+          "score": 6.5,
+          "total": 15
+        }
+      },
+      "checks": [
+        {
+          "module": "website",
+          "id": "https",
+          "label": "HTTPS on every fetched page",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "viewport",
+          "label": "Mobile viewport meta",
+          "weight": 2,
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "title",
+          "label": "Homepage title tag (10\u201370 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "61 chars: \ud83d\udc34 Pottery & Art Classes in Vaughan (VMC) | Happy Hands Studio",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "meta_description",
+          "label": "Meta description (50\u2013160 chars)",
+          "weight": 2,
+          "passed": true,
+          "detail": "152 chars",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "h1",
+          "label": "Exactly one H1 on the homepage",
+          "weight": 2,
+          "passed": true,
+          "detail": "1 H1: ['Happy Hands Pottery \u2014 pottery and art classes in Vaughan']",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "alt_text",
+          "label": "Images carry alt text (\u226590%)",
+          "weight": 2,
+          "passed": true,
+          "detail": "119/123 images with alt",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "broken_links",
+          "label": "No broken links on crawled pages",
+          "weight": 4,
+          "passed": true,
+          "detail": "none (39 unchecked \u2014 429/errors)",
+          "priority": "High",
+          "fix": "Repair or redirect the failing internal links"
+        },
+        {
+          "module": "website",
+          "id": "schema_local",
+          "label": "LocalBusiness JSON-LD",
+          "weight": 3,
+          "passed": true,
+          "detail": "Answer, ArtGallery, FAQPage, LocalBusiness, OpeningHoursSpecification, PostalAddress, Question, WebSite",
+          "priority": "High",
+          "fix": "Add LocalBusiness JSON-LD with name, address, phone, geo"
+        },
+        {
+          "module": "website",
+          "id": "schema_course",
+          "label": "Course JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Course schema to workshop/class pages"
+        },
+        {
+          "module": "website",
+          "id": "schema_event",
+          "label": "Event JSON-LD",
+          "weight": 2,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add Event schema to event pages"
+        },
+        {
+          "module": "website",
+          "id": "cta",
+          "label": "Booking CTA present",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_pottery_head",
+          "label": "'pottery' in a page title or H1",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'pottery' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_pottery_body",
+          "label": "'pottery' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'pottery' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_pottery_page",
+          "label": "Dedicated landing page for 'pottery'",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'pottery'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_watercolour_head",
+          "label": "'watercolour' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'watercolour' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_watercolour_body",
+          "label": "'watercolour' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'watercolour' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_watercolour_page",
+          "label": "Dedicated landing page for 'watercolour'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'watercolour'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_kids_art_head",
+          "label": "'kids art' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'kids art' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_kids_art_body",
+          "label": "'kids art' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'kids art' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_kids_art_page",
+          "label": "Dedicated landing page for 'kids art'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'kids art'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_date_night_head",
+          "label": "'date night' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'date night' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_date_night_body",
+          "label": "'date night' in body copy",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'date night' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_date_night_page",
+          "label": "Dedicated landing page for 'date night'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'date night'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_team_building_head",
+          "label": "'team building' in a page title or H1",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'team building' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_team_building_body",
+          "label": "'team building' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'team building' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_team_building_page",
+          "label": "Dedicated landing page for 'team building'",
+          "weight": 1.0,
+          "passed": true,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'team building'"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_gift_cards_head",
+          "label": "'gift cards' in a page title or H1",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "Medium",
+          "fix": "Work 'gift cards' into a page title or H1"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_gift_cards_body",
+          "label": "'gift cards' in body copy",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "",
+          "priority": "Low",
+          "fix": "Mention 'gift cards' in the page copy"
+        },
+        {
+          "module": "keywords",
+          "id": "kw_gift_cards_page",
+          "label": "Dedicated landing page for 'gift cards'",
+          "weight": 1.0,
+          "passed": false,
+          "detail": "",
+          "priority": "High",
+          "fix": "Create a dedicated landing page whose URL names 'gift cards'"
+        }
+      ],
+      "notes": [
+        "website \u2014 Core Web Vitals not checked (needs GOOGLE_MAPS_API_KEY for PageSpeed)",
+        "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
+        "keywords \u2014 landing-page evidence covers 10 crawled pages only",
+        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
+        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+      ],
+      "competitors": {},
+      "reviews": {},
+      "crawl": {
+        "pages": 10,
+        "links_checked": 49,
+        "blocked": null
+      }
+    }
+  }
+}

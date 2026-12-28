@@ -19,6 +19,7 @@ Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check prod
 ## Jobs
 
 - `jobs/aeo-gbp-grader/` — AEO & GBP Grader (PRD, skill, CLI, reports)
+- `jobs/local-seo-gbp-grader/` — Local SEO & GBP Grader v1: GBP 30 / website 25 / competitors 20 / keywords 15 / reviews 10 (CLI, reports, month-over-month diff)
 - `jobs/product-audit/` — daily product pricing + product info audit (CLI, reports)
 - `jobs/clarity-report/` — daily Microsoft Clarity report: traffic, dead clicks, low-traffic pages (CLI, reports)
 - `jobs/gmb-audit/` — daily GMB profile audit (request + skill; needs Google API key)

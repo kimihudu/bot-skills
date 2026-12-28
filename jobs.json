@@ -24,6 +24,11 @@
       "id": "clarity-daily-report",
       "name": "Clarity report",
       "report": "jobs/clarity-report/reports/2026-12-27/report.md"
+    },
+    {
+      "id": "local-seo-gbp-grader",
+      "name": "Local SEO & GBP Grader",
+      "report": "jobs/local-seo-gbp-grader/reports/2026-12-28/report.md"
     }
   ]
 }

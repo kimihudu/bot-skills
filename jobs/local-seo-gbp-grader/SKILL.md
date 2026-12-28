@@ -1,0 +1,11 @@
+# local-seo-gbp-grader
+When:  monthly (PRD), or on request — "run the local SEO grader" / "score the studios"
+Steps:
+ 1. Read locations.json (NAP, URLs, queries, keywords, scoring weights).
+ 2. Run: python3 jobs/local-seo-gbp-grader/grader.py --config jobs/local-seo-gbp-grader/locations.json --out jobs/local-seo-gbp-grader/reports
+ 3. If the crawl returns 429 (Vercel checkpoint), capture the studio pages with a real browser into an HTML cache and rerun with --html-cache <dir>.
+ 4. Open reports/<date>/report.md + snapshot.json: check the scorecard, the Actions list (High/Medium/Low), the competitor table and the change-since-previous line.
+ 5. Log the run: python3 scripts/log_run.py seo local-seo-gbp-grader done jobs/local-seo-gbp-grader/reports/<date>/report.md
+ 6. Commit and push.
+Never: treat 429 as a pass or a 404; estimate GBP, competitor or review data without GOOGLE_MAPS_API_KEY — write "Not checked"; edit the site.
+Proof: report.md + snapshot.json exist and were opened; a runs.jsonl row with the report path.
