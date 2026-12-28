@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -276,23 +277,26 @@ def _psi_err(r):
     return f"HTTP {r.status_code}: {msg or r.text[:160]}".replace("\n", " ")[:220]
 
 
-def psi_run(url, api_key, strategy):
-    """PageSpeed Insights v5 (runPagespeed). Falls back to a keyless call if the key is denied."""
+def psi_run(url, api_key, strategy, attempts=3):
+    """PageSpeed Insights v5 (runPagespeed) with retries on transient 400/403/429 errors."""
     endpoint = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
     base = {"url": url, "strategy": strategy, "category": "performance"}
-    try:
-        r = requests.get(endpoint, params=dict(base, key=api_key) if api_key else base, timeout=70)
-        if r.status_code == 200:
-            return r.json(), None
-        first = _psi_err(r)
-        if api_key and r.status_code in (401, 403):
-            r2 = requests.get(endpoint, params=base, timeout=70)
-            if r2.status_code == 200:
-                return r2.json(), None
-            return None, f"keyed: {first}; keyless: {_psi_err(r2)}"
-        return None, first
-    except Exception as e:  # noqa: BLE001
-        return None, str(e)[:200]
+    last = None
+    for i in range(attempts):
+        try:
+            r = requests.get(endpoint, params=dict(base, key=api_key) if api_key else base, timeout=70)
+            if r.status_code == 200:
+                return r.json(), None
+            last = _psi_err(r)
+            if r.status_code in (400, 401, 403, 429) and i < attempts - 1:
+                time.sleep(6)
+                continue
+            return None, last
+        except Exception as e:  # noqa: BLE001
+            last = str(e)[:200]
+            if i < attempts - 1:
+                time.sleep(4)
+    return None, last
 
 
 # ------------------------------------------------------------------------- scoring
@@ -309,7 +313,7 @@ class Collector:
         })
 
 
-def score_website(col, crawl_data, psi_ok):
+def score_website(col, crawl_data, psi_ok, psi_desktop=None):
     pages = crawl_data["pages"]
     if crawl_data["blocked"] or not pages:
         reason = (f"HTTP 429 at {crawl_data['blocked']}" if crawl_data["blocked"]
@@ -375,6 +379,13 @@ def score_website(col, crawl_data, psi_ok):
                 cls_ is not None and cls_ < 0.1, detail=f"CLS {cls_}")
         col.add("website", "psi_inp", "TBT proxy for INP < 200 ms", 1,
                 inp is not None and inp < 200, detail=f"TBT {inp} ms")
+    if psi_desktop is not None:
+        lhd = psi_desktop.get("lighthouseResult", {}) or {}
+        perf = ((lhd.get("categories", {}) or {}).get("performance", {}) or {}).get("score")
+        col.add("website", "psi_desktop", "Desktop performance score ≥ 0.8", 1,
+                perf is not None and perf >= 0.8,
+                detail=f"{perf}", priority="Medium",
+                fix="Improve desktop load speed (images, scripts, next/image sizes)")
     return None
 
 
@@ -772,14 +783,18 @@ def main():
         cd = crawl(loc["url"], max_pages, max_links, timeout)
 
         psi_ok = None
+        psi_desk = None
         if api_key and not args.no_psi:
             psi_ok, perr = psi_run(loc["url"], api_key, "mobile")
             if perr:
                 notes.append(f"website — PageSpeed mobile: {perr}")
+            psi_desk, derr = psi_run(loc["url"], api_key, "desktop")
+            if derr:
+                notes.append(f"website — PageSpeed desktop: {derr}")
         elif not api_key:
             notes.append("website — Core Web Vitals not checked (needs GOOGLE_MAPS_API_KEY for PageSpeed)")
 
-        n = score_website(col, cd, psi_ok)
+        n = score_website(col, cd, psi_ok, psi_desk)
         if n:
             notes.append(f"website — {n}")
         n = score_keywords(col, cd, loc)

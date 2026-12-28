@@ -46,7 +46,10 @@ the report marks them "not checked" instead of guessing.
 - Direct HTTP to the studio sites returns 429 (Vercel checkpoint); use `--html-cache`.
 - 429s are "unchecked", never broken links.
 - Landing-page checks only see pages actually crawled (12 per studio by default).
-- PageSpeed Insights returns 403 "Permission denied on the service" for the current key —
-  enable **PageSpeed Insights API** in the Google Cloud project to score Core Web Vitals.
+- PageSpeed Insights API is enabled on the key. **Vaughan** scores LCP/CLS/TBT/desktop, but
+  **Brampton** returns `FAILED_DOCUMENT_REQUEST` because Vercel's Security Checkpoint returns
+  HTTP 429 to Lighthouse (same block that hits our plain HTTP crawler; Googlebot may hit it too).
+  Fix on Vercel: turn off Attack Challenge / Bot Protection for the studio domains or add a
+  bypass rule for Lighthouse + known bots.
 - Places API returned no `photos` / `reviews` arrays (checked on several places incl. CN Tower) —
   photo count and review-text/velocity checks are skipped and listed as not checked.

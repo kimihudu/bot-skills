@@ -7,7 +7,7 @@ Config: `locations.json` · Places/PSI key: present
 | Location | Score |
 |---|---|
 | Downtown Brampton | 84.3 / 100 |
-| Vaughan VMC | 75 / 100 |
+| Vaughan VMC | 74.3 / 100 |
 
 ---
 
@@ -25,7 +25,8 @@ Config: `locations.json` · Places/PSI key: present
 | reviews | 10 | 10 | 7/10 |
 
 Not checked:
-- website — PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.
+- website — PageSpeed mobile: HTTP 400: Lighthouse returned error: FAILED_DOCUMENT_REQUEST. Lighthouse was unable to reliably load the page you requested. Make sure you are testing the correct URL and that the server is properly responding to all req
+- website — PageSpeed desktop: HTTP 403: Permission denied on the service.
 - keywords — GBP services list not checked (Places API (New) does not expose GBP services)
 - keywords — landing-page evidence covers 12 crawled pages only
 - gbp — holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)
@@ -120,7 +121,7 @@ Not checked:
 | art classes brampton | 3 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, store, point_of_interest, establishment |
 | art classes brampton | 4 | Happy Hands Pottery & Art Studio – Downtown Brampton | 4.9 | 115 | educational_institution, art_studio, service, point_of_interest |
 | art classes brampton | 5 | Catch The Moments | 4.7 | 16 | educational_institution, art_studio, service, point_of_interest |
-| paint night brampton | 1 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, point_of_interest, store, establishment |
+| paint night brampton | 1 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, store, point_of_interest, establishment |
 | paint night brampton | 2 | Visual Arts Brampton | 4.6 | 88 | non_profit_organization, association_or_organization, point_of_interest, establishment |
 | paint night brampton | 3 | The Canvas Creative Studio | 4.9 | 34 | event_venue, point_of_interest, establishment |
 | paint night brampton | 4 | MAGIC FINGERS ART STUDIOS | 4.9 | 54 | educational_institution, service, point_of_interest, establishment |
@@ -132,19 +133,18 @@ Not checked:
 
 ## Vaughan VMC
 
-**Online Health Score: 75.0 / 100** (measured on 100 of 115 points)
+**Online Health Score: 74.3 / 100** (measured on 105 of 115 points)
 
 | Module | Score | Max | Measured |
 |---|---|---|---|
 | gbp | 30 | 30 | 28/30 |
-| website | 21 | 25 | 25/25 |
+| website | 20 | 25 | 30/25 |
 | competitors | 9 | 20 | 10/20 |
 | keywords | 6.5 | 15 | 15/15 |
 | aeo | 11 | 15 | 15/15 |
 | reviews | 5.7 | 10 | 7/10 |
 
 Not checked:
-- website — PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.
 - keywords — GBP services list not checked (Places API (New) does not expose GBP services)
 - keywords — landing-page evidence covers 10 crawled pages only
 - gbp — holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)
@@ -164,6 +164,10 @@ Not checked:
 - [ ] (website) Course JSON-LD
 - [ ] (website) Event JSON-LD
 - [x] (website) Booking CTA present
+- [ ] (website) LCP < 2.5 s (mobile lab) — LCP 5626.025073124247 ms
+- [x] (website) CLS < 0.1 (mobile lab) — CLS 0.004618798019052192
+- [x] (website) TBT proxy for INP < 200 ms — TBT 40 ms
+- [x] (website) Desktop performance score ≥ 0.8 — 0.88
 - [x] (keywords) 'pottery' in a page title or H1
 - [x] (keywords) 'pottery' in body copy
 - [x] (keywords) Dedicated landing page for 'pottery'
@@ -213,6 +217,7 @@ Not checked:
 - **High** — Dedicated landing page for 'gift cards'. Create a dedicated landing page whose URL names 'gift cards'
 - **Medium** — Course JSON-LD. Add Course schema to workshop/class pages
 - **Medium** — Event JSON-LD. Add Event schema to event pages
+- **Medium** — LCP < 2.5 s (mobile lab).
 - **Medium** — 'watercolour' in a page title or H1. Work 'watercolour' into a page title or H1
 - **Medium** — 'kids art' in a page title or H1. Work 'kids art' into a page title or H1
 - **Medium** — 'date night' in a page title or H1. Work 'date night' into a page title or H1
@@ -232,9 +237,9 @@ Not checked:
 |---|---|---|---|---|---|
 | pottery classes vaughan | 1 | Crock A Doodle Vaughan Maple | 4.7 | 245 | art_studio, point_of_interest, establishment |
 | pottery classes vaughan | 2 | Happy Hands Pottery Vaughan Metropolitan Centre | 5 | 9 | educational_institution, art_studio, service, point_of_interest |
-| pottery classes vaughan | 3 | Moj Pottery Studio | 4.9 | 187 | store, manufacturer, educational_institution, service |
+| pottery classes vaughan | 3 | Moj Pottery Studio | 4.9 | 187 | store, educational_institution, manufacturer, service |
 | pottery classes vaughan | 4 | Bico Studio | 4.9 | 115 | store, point_of_interest, establishment |
-| pottery classes vaughan | 5 | Art Spot | 5 | 118 | art_studio, cafe, clothing_store, educational_institution |
+| pottery classes vaughan | 5 | Art Spot | 5 | 118 | art_studio, clothing_store, cafe, store |
 | paint night vaughan | 1 | Pinot's Palette | 4.8 | 449 | art_studio, event_venue, educational_institution, service |
 | paint night vaughan | 2 | Paint Paradise Mobile Studio | 5 | 43 | art_studio, point_of_interest, establishment |
 | paint night vaughan | 3 | Crock A Doodle Vaughan Maple | 4.7 | 245 | art_studio, point_of_interest, establishment |

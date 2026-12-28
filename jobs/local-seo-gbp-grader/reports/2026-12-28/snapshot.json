@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:08:01+00:00",
+  "generated_at": "2026-12-28T15:22:13+00:00",
   "locations": {
     "brampton": {
       "label": "Downtown Brampton",
@@ -586,7 +586,8 @@
         }
       ],
       "notes": [
-        "website \u2014 PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
+        "website \u2014 PageSpeed mobile: HTTP 400: Lighthouse returned error: FAILED_DOCUMENT_REQUEST. Lighthouse was unable to reliably load the page you requested. Make sure you are testing the correct URL and that the server is properly responding to all req",
+        "website \u2014 PageSpeed desktop: HTTP 403: Permission denied on the service.",
         "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
         "keywords \u2014 landing-page evidence covers 12 crawled pages only",
         "gbp \u2014 holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)",
@@ -746,8 +747,8 @@
             "reviews": 392,
             "categories": [
               "art_studio",
-              "point_of_interest",
               "store",
+              "point_of_interest",
               "establishment"
             ],
             "website": "https://crockadoodle.com/brampton-west/",
@@ -827,12 +828,12 @@
     "vaughan": {
       "label": "Vaughan VMC",
       "url": "https://vau.happyhandspottery.ca/",
-      "score": 75.0,
+      "score": 74.3,
       "modules": {
         "website": {
-          "earned": 21.0,
-          "measured": 25.0,
-          "score": 21.0,
+          "earned": 24.0,
+          "measured": 30.0,
+          "score": 20.0,
           "total": 25
         },
         "keywords": {
@@ -976,6 +977,46 @@
           "detail": "",
           "priority": "Medium",
           "fix": "Add a clear 'Book now' CTA above the fold"
+        },
+        {
+          "module": "website",
+          "id": "psi_lcp",
+          "label": "LCP < 2.5 s (mobile lab)",
+          "weight": 2,
+          "passed": false,
+          "detail": "LCP 5626.025073124247 ms",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "psi_cls",
+          "label": "CLS < 0.1 (mobile lab)",
+          "weight": 1,
+          "passed": true,
+          "detail": "CLS 0.004618798019052192",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "psi_inp",
+          "label": "TBT proxy for INP < 200 ms",
+          "weight": 1,
+          "passed": true,
+          "detail": "TBT 40 ms",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "website",
+          "id": "psi_desktop",
+          "label": "Desktop performance score \u2265 0.8",
+          "weight": 1,
+          "passed": true,
+          "detail": "0.88",
+          "priority": "Medium",
+          "fix": "Improve desktop load speed (images, scripts, next/image sizes)"
         },
         {
           "module": "keywords",
@@ -1379,7 +1420,6 @@
         }
       ],
       "notes": [
-        "website \u2014 PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
         "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
         "keywords \u2014 landing-page evidence covers 10 crawled pages only",
         "gbp \u2014 holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)",
@@ -1422,8 +1462,8 @@
             "reviews": 187,
             "categories": [
               "store",
-              "manufacturer",
               "educational_institution",
+              "manufacturer",
               "service"
             ],
             "website": "https://www.mojpottery.com/",
@@ -1449,9 +1489,9 @@
             "reviews": 118,
             "categories": [
               "art_studio",
-              "cafe",
               "clothing_store",
-              "educational_institution"
+              "cafe",
+              "store"
             ],
             "website": "https://www.myartspot.ca/",
             "is_studio": false
