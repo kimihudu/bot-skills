@@ -43,6 +43,20 @@ SLUG_HINTS = {
 }
 
 
+def load_env_file(path):
+    """Load KEY=VALUE lines from an env file without overriding the real environment."""
+    if not path or not os.path.exists(path):
+        return
+    for line in open(path, errors="ignore"):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and os.environ.get(k) is None:
+            os.environ[k] = v
+
+
 # --------------------------------------------------------------------------- HTML
 
 class PageParser(HTMLParser):
@@ -260,7 +274,12 @@ def psi_run(url, api_key, strategy):
         r = requests.get(endpoint, params={"url": url, "strategy": strategy, "key": api_key},
                          timeout=70)
         if r.status_code != 200:
-            return None, f"HTTP {r.status_code}: {r.text[:160]}"
+            msg = ""
+            try:
+                msg = (r.json().get("error") or {}).get("message", "")
+            except Exception:  # noqa: BLE001
+                msg = r.text[:160]
+            return None, f"HTTP {r.status_code}: {msg or r.text[:160]}".replace("\n", " ")
         return r.json(), None
     except Exception as e:  # noqa: BLE001
         return None, str(e)[:200]
@@ -502,10 +521,22 @@ def score_gbp(col, loc, place, api_ok):
             norm(nap["name"]).split()[0] in norm(name))
     phone = place.get("nationalPhoneNumber", "")
     col.add("gbp", "nap_phone", "Phone matches NAP", 3,
-            norm(phone)[-10:] == norm(nap["phone"])[-10:], detail=f"{phone} vs {nap['phone']}")
+            re.sub(r"\D", "", phone)[-10:] == re.sub(r"\D", "", nap["phone"])[-10:],
+            detail=f"{phone} vs {nap['phone']}")
     addr = norm(place.get("formattedAddress", ""))
+
+    def _street_ok(street):
+        tail = (street or "").split(",")[-1]
+        toks = [t for t in re.split(r"\W+", tail.lower())
+                if t and t not in ("st", "street", "n", "ave", "avenue", "rd", "road", "unit", "way")]
+        unit = re.search(r"unit\s*(\w+)", (street or "").lower())
+        ok = all(t in addr for t in toks)
+        if unit and unit.group(1) not in addr:
+            ok = False
+        return ok
+
     col.add("gbp", "nap_address", "Address matches NAP", 4,
-            norm(nap["postal"]) in addr and norm(nap["street"]).split()[0] in addr,
+            norm(nap["postal"]) in addr and _street_ok(nap["street"]),
             detail=place.get("formattedAddress", ""),
             priority="High", fix="Match the GBP address to the site NAP exactly")
     site = place.get("websiteUri", "")
@@ -522,9 +553,10 @@ def score_gbp(col, loc, place, api_ok):
             bool(hours.get("weekdayDescriptions")), priority="High",
             fix="Fill opening hours (and holiday hours) in GBP")
     photos = place.get("photos", []) or []
-    col.add("gbp", "photos", "Photo count ≥ 10", 2, len(photos) >= 10,
-            detail=f"{len(photos)} photos (API returns up to 10)",
-            priority="Low", fix="Upload more recent photos to GBP")
+    if photos:
+        col.add("gbp", "photos", "Photo count ≥ 10", 2, len(photos) >= 10,
+                detail=f"{len(photos)} photos (API returns up to 10)",
+                priority="Low", fix="Upload more recent photos to GBP")
     col.add("gbp", "reviews_present", "Reviews present on GBP", 2,
             (place.get("userRatingCount") or 0) > 0)
     return None
@@ -616,14 +648,16 @@ def score_reviews(col, place, api_ok):
     col.add("reviews", "count", "Review count ≥ 100", 3, count >= 100,
             detail=f"{count} reviews", priority="Medium",
             fix="Ask happy customers for Google reviews")
-    col.add("reviews", "velocity", "Review velocity ≥ 2/month (from returned reviews)", 2,
-            per_month is not None and per_month >= 2,
-            detail=(f"{per_month}/mo" if per_month is not None else "not enough timestamps"),
-            priority="Medium", fix="Send a review request after every class/event")
-    col.add("reviews", "recent", "Recent reviews have text", 1, bool(texts),
-            detail=f"{len(reviews)} returned")
+    if reviews:
+        col.add("reviews", "velocity", "Review velocity ≥ 2/month (from returned reviews)", 2,
+                per_month is not None and per_month >= 2,
+                detail=(f"{per_month}/mo" if per_month is not None else "not enough timestamps"),
+                priority="Medium", fix="Send a review request after every class/event")
+        col.add("reviews", "recent", "Recent reviews have text", 1, bool(texts),
+                detail=f"{len(reviews)} returned")
     return None, {"rating": rating, "count": count, "per_month": per_month,
-                  "themes": themes, "returned": len(reviews)}
+                  "themes": themes, "returned": len(reviews),
+                  "note": "" if reviews else "review text not returned by Places API"}
 
 
 # ------------------------------------------------------------------------ reporting
@@ -698,6 +732,8 @@ def main():
                     help="Browser-captured HTML cache directory (index.json + files/)")
     args = ap.parse_args()
     load_cache(args.html_cache)
+    for _p in (os.path.expanduser("~/.hermes/.env"), os.path.expanduser("~/.hermes/bot-skills/.env")):
+        load_env_file(_p)
 
     cfg = json.load(open(args.config))
     weights = cfg.get("scoring", {"gbp": 30, "website": 25, "competitors": 20,
@@ -760,6 +796,10 @@ def main():
         if api_key and place:
             notes.append("gbp — holiday hours, GBP posts and product cards not checked "
                          "(Places API (New) does not expose them)")
+            if not place.get("photos"):
+                notes.append("gbp — photo count not checked: Places API returned no photos for this place")
+            if not place.get("reviews"):
+                notes.append("reviews — review text/velocity not checked: Places API returned no reviews for this place")
         n, comp = score_competitors(col, loc.get("queries", []),
                                     None if not api_key else api_key,
                                     urlparse(loc["url"]).netloc)
@@ -824,7 +864,8 @@ def main():
             md.append("")
         if rev:
             md += [f"**Reviews — {loc['label']}**: {rev.get('rating')} rating · "
-                   f"{rev.get('count')} reviews · ~{rev.get('per_month')} new/month "
+                   f"{rev.get('count')} reviews · "
+                   f"~{rev.get('per_month') if rev.get('per_month') is not None else 'n/a'} new/month "
                    f"(from returned reviews) · themes: "
                    f"{', '.join(rev.get('themes') or []) or 'n/a'}", ""]
         md += ["---", ""]

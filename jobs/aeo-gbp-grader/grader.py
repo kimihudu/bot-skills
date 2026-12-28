@@ -41,6 +41,20 @@ SLUG_HINTS = {
 }
 
 
+def load_env_file(path):
+    """Load KEY=VALUE lines from an env file without overriding the real environment."""
+    if not path or not os.path.exists(path):
+        return
+    for line in open(path, errors="ignore"):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and os.environ.get(k) is None:
+            os.environ[k] = v
+
+
 # --------------------------------------------------------------------------- HTML
 
 class PageParser(HTMLParser):
@@ -573,6 +587,8 @@ def main():
                     help="Browser-captured HTML cache directory (index.json + files/)")
     args = ap.parse_args()
     load_cache(args.html_cache)
+    for _p in (os.path.expanduser("~/.hermes/.env"), os.path.expanduser("~/.hermes/bot-skills/.env")):
+        load_env_file(_p)
 
     cfg = json.load(open(args.config))
     weights = cfg.get("scoring", {"gbp": 30, "website": 25, "competitors": 20,

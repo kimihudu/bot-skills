@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T14:48:45+00:00",
+  "generated_at": "2026-12-28T15:02:03+00:00",
   "locations": {
     "brampton": {
       "label": "Downtown Brampton",
       "url": "https://bra.happyhandspottery.ca/",
-      "score": 72.7,
+      "score": 84.3,
       "modules": {
         "website": {
           "earned": 21.0,
@@ -23,6 +23,24 @@
           "measured": 15.0,
           "score": 11.0,
           "total": 15
+        },
+        "gbp": {
+          "earned": 28.0,
+          "measured": 28.0,
+          "score": 30.0,
+          "total": 30
+        },
+        "competitors": {
+          "earned": 13.5,
+          "measured": 15.0,
+          "score": 18.0,
+          "total": 20
+        },
+        "reviews": {
+          "earned": 7.0,
+          "measured": 7.0,
+          "score": 10.0,
+          "total": 10
         }
       },
       "checks": [
@@ -375,18 +393,431 @@
           "detail": "",
           "priority": "Low",
           "fix": "Add dateModified/datePublished to the structured data"
+        },
+        {
+          "module": "gbp",
+          "id": "found",
+          "label": "Studio found in Google Places",
+          "weight": 5,
+          "passed": true,
+          "detail": "Happy Hands Pottery & Art Studio \u2013 Downtown Brampton",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "nap_name",
+          "label": "Name matches NAP",
+          "weight": 3,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "nap_phone",
+          "label": "Phone matches NAP",
+          "weight": 3,
+          "passed": true,
+          "detail": "(647) 482-4358 vs 647-482-4358",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "nap_address",
+          "label": "Address matches NAP",
+          "weight": 4,
+          "passed": true,
+          "detail": "57 Mill St N #303, Brampton, ON L6X 1S9, Canada",
+          "priority": "High",
+          "fix": "Match the GBP address to the site NAP exactly"
+        },
+        {
+          "module": "gbp",
+          "id": "nap_site",
+          "label": "Website URL matches NAP",
+          "weight": 3,
+          "passed": true,
+          "detail": "https://bra.happyhandspottery.ca/",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "categories",
+          "label": "Primary + secondary categories set",
+          "weight": 5,
+          "passed": true,
+          "detail": "educational_institution \u00b7 5 types",
+          "priority": "Medium",
+          "fix": "Set a primary category and relevant secondary categories"
+        },
+        {
+          "module": "gbp",
+          "id": "hours",
+          "label": "Opening hours populated",
+          "weight": 3,
+          "passed": true,
+          "detail": "",
+          "priority": "High",
+          "fix": "Fill opening hours (and holiday hours) in GBP"
+        },
+        {
+          "module": "gbp",
+          "id": "reviews_present",
+          "label": "Reviews present on GBP",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_pottery classes brampton",
+          "label": "'pottery classes brampton' in top 5",
+          "weight": 4,
+          "passed": true,
+          "detail": "studio rank 1",
+          "priority": "Medium",
+          "fix": "Improve ranking for 'pottery classes brampton'"
+        },
+        {
+          "module": "competitors",
+          "id": "q_pottery classes brampton_rating",
+          "label": "'pottery classes brampton' \u2014 rating vs top-5 best",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "ours 4.9 vs best 5",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_pottery classes brampton_reviews",
+          "label": "'pottery classes brampton' \u2014 review count vs top-5 best",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "ours 115 vs best 392",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_art classes brampton",
+          "label": "'art classes brampton' in top 5",
+          "weight": 4,
+          "passed": true,
+          "detail": "studio rank 4",
+          "priority": "Medium",
+          "fix": "Improve ranking for 'art classes brampton'"
+        },
+        {
+          "module": "competitors",
+          "id": "q_art classes brampton_rating",
+          "label": "'art classes brampton' \u2014 rating vs top-5 best",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "ours 4.9 vs best 4.9",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_art classes brampton_reviews",
+          "label": "'art classes brampton' \u2014 review count vs top-5 best",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "ours 115 vs best 392",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_paint night brampton",
+          "label": "'paint night brampton' in top 5",
+          "weight": 4,
+          "passed": true,
+          "detail": "studio rank 5",
+          "priority": "Medium",
+          "fix": "Improve ranking for 'paint night brampton'"
+        },
+        {
+          "module": "competitors",
+          "id": "q_paint night brampton_rating",
+          "label": "'paint night brampton' \u2014 rating vs top-5 best",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "ours 4.9 vs best 4.9",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_paint night brampton_reviews",
+          "label": "'paint night brampton' \u2014 review count vs top-5 best",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "ours 115 vs best 392",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "reviews",
+          "id": "rating",
+          "label": "Average rating \u2265 4.5",
+          "weight": 4,
+          "passed": true,
+          "detail": "4.9 (115 reviews)",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "reviews",
+          "id": "count",
+          "label": "Review count \u2265 100",
+          "weight": 3,
+          "passed": true,
+          "detail": "115 reviews",
+          "priority": "Medium",
+          "fix": "Ask happy customers for Google reviews"
         }
       ],
       "notes": [
-        "website \u2014 Core Web Vitals not checked (needs GOOGLE_MAPS_API_KEY for PageSpeed)",
+        "website \u2014 PageSpeed mobile: HTTP 403: Permission denied on the service.",
         "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
         "keywords \u2014 landing-page evidence covers 12 crawled pages only",
-        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
-        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
-        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+        "gbp \u2014 holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)",
+        "gbp \u2014 photo count not checked: Places API returned no photos for this place",
+        "reviews \u2014 review text/velocity not checked: Places API returned no reviews for this place"
       ],
-      "competitors": {},
-      "reviews": {},
+      "competitors": {
+        "pottery classes brampton": [
+          {
+            "rank": 1,
+            "name": "Happy Hands Pottery & Art Studio \u2013 Downtown Brampton",
+            "rating": 4.9,
+            "reviews": 115,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://bra.happyhandspottery.ca/",
+            "is_studio": true
+          },
+          {
+            "rank": 2,
+            "name": "Crock A Doodle Brampton-West",
+            "rating": 4.8,
+            "reviews": 392,
+            "categories": [
+              "art_studio",
+              "store",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://crockadoodle.com/brampton-west/",
+            "is_studio": false
+          },
+          {
+            "rank": 3,
+            "name": "The Pottery Hut",
+            "rating": 4.8,
+            "reviews": 242,
+            "categories": [
+              "educational_institution",
+              "childrens_camp",
+              "store",
+              "event_venue"
+            ],
+            "website": "http://www.thepotteryhut.ca/",
+            "is_studio": false
+          },
+          {
+            "rank": 4,
+            "name": "Happy Hands Pottery Vaughan Metropolitan Centre",
+            "rating": 5,
+            "reviews": 9,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://vau.happyhandspottery.ca/",
+            "is_studio": false
+          },
+          {
+            "rank": 5,
+            "name": "Visual Arts Brampton",
+            "rating": 4.6,
+            "reviews": 88,
+            "categories": [
+              "non_profit_organization",
+              "association_or_organization",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://www.visualartsbrampton.com/",
+            "is_studio": false
+          }
+        ],
+        "art classes brampton": [
+          {
+            "rank": 1,
+            "name": "Visual Arts Brampton",
+            "rating": 4.6,
+            "reviews": 88,
+            "categories": [
+              "non_profit_organization",
+              "association_or_organization",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://www.visualartsbrampton.com/",
+            "is_studio": false
+          },
+          {
+            "rank": 2,
+            "name": "MAGIC FINGERS ART STUDIOS",
+            "rating": 4.9,
+            "reviews": 54,
+            "categories": [
+              "educational_institution",
+              "service",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://magicfingersartstudios.com/",
+            "is_studio": false
+          },
+          {
+            "rank": 3,
+            "name": "Crock A Doodle Brampton-West",
+            "rating": 4.8,
+            "reviews": 392,
+            "categories": [
+              "art_studio",
+              "store",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://crockadoodle.com/brampton-west/",
+            "is_studio": false
+          },
+          {
+            "rank": 4,
+            "name": "Happy Hands Pottery & Art Studio \u2013 Downtown Brampton",
+            "rating": 4.9,
+            "reviews": 115,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://bra.happyhandspottery.ca/",
+            "is_studio": true
+          },
+          {
+            "rank": 5,
+            "name": "Catch The Moments",
+            "rating": 4.7,
+            "reviews": 16,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "http://www.catchthemoments.ca/",
+            "is_studio": false
+          }
+        ],
+        "paint night brampton": [
+          {
+            "rank": 1,
+            "name": "Crock A Doodle Brampton-West",
+            "rating": 4.8,
+            "reviews": 392,
+            "categories": [
+              "art_studio",
+              "store",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://crockadoodle.com/brampton-west/",
+            "is_studio": false
+          },
+          {
+            "rank": 2,
+            "name": "Visual Arts Brampton",
+            "rating": 4.6,
+            "reviews": 88,
+            "categories": [
+              "non_profit_organization",
+              "association_or_organization",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://www.visualartsbrampton.com/",
+            "is_studio": false
+          },
+          {
+            "rank": 3,
+            "name": "The Canvas Creative Studio",
+            "rating": 4.9,
+            "reviews": 34,
+            "categories": [
+              "event_venue",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://thecanvas.ca/",
+            "is_studio": false
+          },
+          {
+            "rank": 4,
+            "name": "MAGIC FINGERS ART STUDIOS",
+            "rating": 4.9,
+            "reviews": 54,
+            "categories": [
+              "educational_institution",
+              "service",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://magicfingersartstudios.com/",
+            "is_studio": false
+          },
+          {
+            "rank": 5,
+            "name": "Happy Hands Pottery & Art Studio \u2013 Downtown Brampton",
+            "rating": 4.9,
+            "reviews": 115,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://bra.happyhandspottery.ca/",
+            "is_studio": true
+          }
+        ]
+      },
+      "reviews": {
+        "rating": 4.9,
+        "count": 115,
+        "per_month": null,
+        "themes": [],
+        "returned": 0,
+        "note": "review text not returned by Places API"
+      },
       "crawl": {
         "pages": 12,
         "links_checked": 60,
@@ -396,7 +827,7 @@
     "vaughan": {
       "label": "Vaughan VMC",
       "url": "https://vau.happyhandspottery.ca/",
-      "score": 70.0,
+      "score": 75.0,
       "modules": {
         "website": {
           "earned": 21.0,
@@ -415,6 +846,24 @@
           "measured": 15.0,
           "score": 11.0,
           "total": 15
+        },
+        "gbp": {
+          "earned": 28.0,
+          "measured": 28.0,
+          "score": 30.0,
+          "total": 30
+        },
+        "competitors": {
+          "earned": 4.5,
+          "measured": 10.0,
+          "score": 9.0,
+          "total": 20
+        },
+        "reviews": {
+          "earned": 4.0,
+          "measured": 7.0,
+          "score": 5.7,
+          "total": 10
         }
       },
       "checks": [
@@ -767,18 +1216,326 @@
           "detail": "",
           "priority": "Low",
           "fix": "Add dateModified/datePublished to the structured data"
+        },
+        {
+          "module": "gbp",
+          "id": "found",
+          "label": "Studio found in Google Places",
+          "weight": 5,
+          "passed": true,
+          "detail": "Happy Hands Pottery Vaughan Metropolitan Centre",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "nap_name",
+          "label": "Name matches NAP",
+          "weight": 3,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "nap_phone",
+          "label": "Phone matches NAP",
+          "weight": 3,
+          "passed": true,
+          "detail": "(437) 747-6991 vs 437-747-6991",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "nap_address",
+          "label": "Address matches NAP",
+          "weight": 4,
+          "passed": true,
+          "detail": "201 Millway Ave #11, Concord, ON L4K 5K8, Canada",
+          "priority": "High",
+          "fix": "Match the GBP address to the site NAP exactly"
+        },
+        {
+          "module": "gbp",
+          "id": "nap_site",
+          "label": "Website URL matches NAP",
+          "weight": 3,
+          "passed": true,
+          "detail": "https://vau.happyhandspottery.ca/",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "gbp",
+          "id": "categories",
+          "label": "Primary + secondary categories set",
+          "weight": 5,
+          "passed": true,
+          "detail": "educational_institution \u00b7 5 types",
+          "priority": "Medium",
+          "fix": "Set a primary category and relevant secondary categories"
+        },
+        {
+          "module": "gbp",
+          "id": "hours",
+          "label": "Opening hours populated",
+          "weight": 3,
+          "passed": true,
+          "detail": "",
+          "priority": "High",
+          "fix": "Fill opening hours (and holiday hours) in GBP"
+        },
+        {
+          "module": "gbp",
+          "id": "reviews_present",
+          "label": "Reviews present on GBP",
+          "weight": 2,
+          "passed": true,
+          "detail": "",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_pottery classes vaughan",
+          "label": "'pottery classes vaughan' in top 5",
+          "weight": 4,
+          "passed": true,
+          "detail": "studio rank 2",
+          "priority": "Medium",
+          "fix": "Improve ranking for 'pottery classes vaughan'"
+        },
+        {
+          "module": "competitors",
+          "id": "q_pottery classes vaughan_rating",
+          "label": "'pottery classes vaughan' \u2014 rating vs top-5 best",
+          "weight": 0.5,
+          "passed": true,
+          "detail": "ours 5 vs best 5",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_pottery classes vaughan_reviews",
+          "label": "'pottery classes vaughan' \u2014 review count vs top-5 best",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "ours 9 vs best 245",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_paint night vaughan",
+          "label": "'paint night vaughan' in top 5",
+          "weight": 4,
+          "passed": false,
+          "detail": "not in top 5",
+          "priority": "Medium",
+          "fix": "Improve ranking for 'paint night vaughan'"
+        },
+        {
+          "module": "competitors",
+          "id": "q_paint night vaughan_rating",
+          "label": "'paint night vaughan' \u2014 rating vs top-5 best",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "ours \u2014 vs best 5",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "competitors",
+          "id": "q_paint night vaughan_reviews",
+          "label": "'paint night vaughan' \u2014 review count vs top-5 best",
+          "weight": 0.5,
+          "passed": false,
+          "detail": "ours 0 vs best 449",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "reviews",
+          "id": "rating",
+          "label": "Average rating \u2265 4.5",
+          "weight": 4,
+          "passed": true,
+          "detail": "5 (9 reviews)",
+          "priority": "Medium",
+          "fix": ""
+        },
+        {
+          "module": "reviews",
+          "id": "count",
+          "label": "Review count \u2265 100",
+          "weight": 3,
+          "passed": false,
+          "detail": "9 reviews",
+          "priority": "Medium",
+          "fix": "Ask happy customers for Google reviews"
         }
       ],
       "notes": [
-        "website \u2014 Core Web Vitals not checked (needs GOOGLE_MAPS_API_KEY for PageSpeed)",
+        "website \u2014 PageSpeed mobile: HTTP 403: Permission denied on the service.",
         "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
         "keywords \u2014 landing-page evidence covers 10 crawled pages only",
-        "gbp \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
-        "competitors \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY",
-        "reviews \u2014 Not checked \u2014 no GOOGLE_MAPS_API_KEY"
+        "gbp \u2014 holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)",
+        "gbp \u2014 photo count not checked: Places API returned no photos for this place",
+        "reviews \u2014 review text/velocity not checked: Places API returned no reviews for this place"
       ],
-      "competitors": {},
-      "reviews": {},
+      "competitors": {
+        "pottery classes vaughan": [
+          {
+            "rank": 1,
+            "name": "Crock A Doodle Vaughan Maple",
+            "rating": 4.7,
+            "reviews": 245,
+            "categories": [
+              "art_studio",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://crockadoodle.com/vaughan-maple/",
+            "is_studio": false
+          },
+          {
+            "rank": 2,
+            "name": "Happy Hands Pottery Vaughan Metropolitan Centre",
+            "rating": 5,
+            "reviews": 9,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://vau.happyhandspottery.ca/",
+            "is_studio": true
+          },
+          {
+            "rank": 3,
+            "name": "Moj Pottery Studio",
+            "rating": 4.9,
+            "reviews": 187,
+            "categories": [
+              "store",
+              "manufacturer",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://www.mojpottery.com/",
+            "is_studio": false
+          },
+          {
+            "rank": 4,
+            "name": "Bico Studio",
+            "rating": 4.9,
+            "reviews": 115,
+            "categories": [
+              "store",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "http://www.bicostudio.ca/",
+            "is_studio": false
+          },
+          {
+            "rank": 5,
+            "name": "Art Spot",
+            "rating": 5,
+            "reviews": 118,
+            "categories": [
+              "art_studio",
+              "clothing_store",
+              "cafe",
+              "service"
+            ],
+            "website": "https://www.myartspot.ca/",
+            "is_studio": false
+          }
+        ],
+        "paint night vaughan": [
+          {
+            "rank": 1,
+            "name": "Pinot's Palette",
+            "rating": 4.8,
+            "reviews": 449,
+            "categories": [
+              "art_studio",
+              "event_venue",
+              "educational_institution",
+              "service"
+            ],
+            "website": "https://pinotspalette.com/woodbridge",
+            "is_studio": false
+          },
+          {
+            "rank": 2,
+            "name": "Paint Paradise Mobile Studio",
+            "rating": 5,
+            "reviews": 43,
+            "categories": [
+              "art_studio",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "http://www.paintparadise.ca/",
+            "is_studio": false
+          },
+          {
+            "rank": 3,
+            "name": "Crock A Doodle Vaughan Maple",
+            "rating": 4.7,
+            "reviews": 245,
+            "categories": [
+              "art_studio",
+              "point_of_interest",
+              "establishment"
+            ],
+            "website": "https://crockadoodle.com/vaughan-maple/",
+            "is_studio": false
+          },
+          {
+            "rank": 4,
+            "name": "Tray Arts",
+            "rating": 5,
+            "reviews": 63,
+            "categories": [
+              "art_studio",
+              "art_gallery",
+              "educational_institution",
+              "service"
+            ],
+            "website": "http://www.trayarts.ca/",
+            "is_studio": false
+          },
+          {
+            "rank": 5,
+            "name": "Studio Blue Art Academy",
+            "rating": 4.9,
+            "reviews": 46,
+            "categories": [
+              "educational_institution",
+              "art_studio",
+              "service",
+              "point_of_interest"
+            ],
+            "website": "https://www.studioblueartacademy.com/",
+            "is_studio": false
+          }
+        ]
+      },
+      "reviews": {
+        "rating": 5,
+        "count": 9,
+        "per_month": null,
+        "themes": [],
+        "returned": 0,
+        "note": "review text not returned by Places API"
+      },
       "crawl": {
         "pages": 10,
         "links_checked": 49,

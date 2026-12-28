@@ -32,7 +32,8 @@ Score is normalised to /100 over whatever was measured.
 
 ## Env
 
-- `GOOGLE_MAPS_API_KEY` — Places API (New) + PageSpeed Insights. Without it, gbp / competitors /
+- `GOOGLE_MAPS_API_KEY` — Places API (New) + PageSpeed Insights. Read from the environment,
+  then `~/.hermes/.env`, then `~/.hermes/bot-skills/.env`. Without it, gbp / competitors /
   reviews and Core Web Vitals are reported **Not checked** (never estimated).
 
 ## Not available via Places API (New)
@@ -45,3 +46,7 @@ the report marks them "not checked" instead of guessing.
 - Direct HTTP to the studio sites returns 429 (Vercel checkpoint); use `--html-cache`.
 - 429s are "unchecked", never broken links.
 - Landing-page checks only see pages actually crawled (12 per studio by default).
+- PageSpeed Insights returns 403 "Permission denied on the service" for the current key —
+  enable **PageSpeed Insights API** in the Google Cloud project to score Core Web Vitals.
+- Places API returned no `photos` / `reviews` arrays (checked on several places incl. CN Tower) —
+  photo count and review-text/velocity checks are skipped and listed as not checked.
