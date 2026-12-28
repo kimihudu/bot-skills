@@ -7,4 +7,5 @@ Steps:
  4. Log the run: python3 scripts/log_run.py qa clarity-daily-report done jobs/clarity-report/reports/<date>/report.md
  5. Commit and push.
 Never: print the token; treat missing data as zero traffic; claim heatmaps were checked (the API has none — link to the Clarity UI).
+Pitfalls: API allows 1–3 days per call and 10 calls/day/project — a run uses 2 calls (totals + URL); real keys are visitsCount, subTotal, distinctUserCount, Url; token loads from the env file or repo .env.
 Proof: report.md + snapshot.json exist and were opened.

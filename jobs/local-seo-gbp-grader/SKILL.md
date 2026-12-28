@@ -8,4 +8,5 @@ Steps:
  5. Log the run: python3 scripts/log_run.py seo local-seo-gbp-grader done jobs/local-seo-gbp-grader/reports/<date>/report.md
  6. Commit and push.
 Never: treat 429 as a pass or a 404; estimate GBP, competitor or review data without GOOGLE_MAPS_API_KEY — write "Not checked"; edit the site.
+Pitfalls: the key loads from ~/.hermes/.env; PSI/Lighthouse is blocked on Brampton by the Vercel Security Checkpoint (429) → FAILED_DOCUMENT_REQUEST, report "not checked"; Places API (New) returns no photos/reviews arrays — leave those checks out, don't score 0.
 Proof: report.md + snapshot.json exist and were opened; a runs.jsonl row with the report path.

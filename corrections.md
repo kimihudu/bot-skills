@@ -1,2 +1,10 @@
 | Date | Mistake | Fix |
 |---|---|---|
+| 2026-12-28 | Vercel Security Checkpoint (HTTP 429) blocked plain-HTTP crawls of all 3 studio domains; risked treating it as a 404 | Script fix: capture pages with a real browser into `htmlcache/` and run graders with `--html-cache`. Rule: 429 = unchecked, never a 404 and never a pass. |
+| 2026-12-28 | PageSpeed Insights returned 403 — called it before the API was enabled on the key's project | Load `GOOGLE_MAPS_API_KEY` from `~/.hermes/.env`; retry PSI on 400/401/403/429; fetch mobile + desktop independently. Brampton still returns `FAILED_DOCUMENT_REQUEST` because Vercel challenges Lighthouse — fix is a Vercel Firewall bypass rule, not code. |
+| 2026-12-28 | Grader false-failed NAP: phone `(647) 482-4358` vs `647-482-4358`, address `Unit 303, 57 Mill St N` vs `57 Mill St N #303` | Fix source (`grader.py`): compare phone digits only; match street number/name/postal and the unit number separately. |
+| 2026-12-28 | Clarity report showed zeros because the assumed JSON keys were wrong (`pageViews`, `distantUserCount`) | Fix source (`clarity.py`): real keys are `visitsCount`, `subTotal`, `distinctUserCount`, `Url`. Inspect one raw API response before trusting a parser. |
+| 2026-12-28 | Burned ~10 Clarity API calls/day while debugging (project limit is 10 calls/day, 1–3 day window) | Cache one raw response to a file (`/tmp`) instead of re-calling; a normal run uses 2 calls (totals + URL dimension). |
+| 2026-12-28 | API keys pasted into chat / could land in the repo | Store secrets in `~/.hermes/.env` (mode 600); `.gitignore` blocks `.env*`; scripts read env → `~/.hermes/.env` → repo `.env`. |
+| 2026-12-28 | Places API (New) returns no `photos` or `reviews` arrays (wildcard `*` and CN Tower test) | Don't score them as 0 — skip the checks and list them under "Not checked"; keep rating/userRatingCount which do work. |
+| 2026-12-28 | Built a second grader instead of extending the existing one | One tool per PRD: AEO folded into `local-seo-gbp-grader` as a module (15 pts; 100 PRD + 15 AEO = 115, score normalised to /100). |
