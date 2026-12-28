@@ -268,19 +268,29 @@ def places_search(query, api_key, page_size=5):
         return None, str(e)[:200]
 
 
-def psi_run(url, api_key, strategy):
-    endpoint = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
+def _psi_err(r):
     try:
-        r = requests.get(endpoint, params={"url": url, "strategy": strategy, "key": api_key},
-                         timeout=70)
-        if r.status_code != 200:
-            msg = ""
-            try:
-                msg = (r.json().get("error") or {}).get("message", "")
-            except Exception:  # noqa: BLE001
-                msg = r.text[:160]
-            return None, f"HTTP {r.status_code}: {msg or r.text[:160]}".replace("\n", " ")
-        return r.json(), None
+        msg = (r.json().get("error") or {}).get("message", "")
+    except Exception:  # noqa: BLE001
+        msg = r.text[:160]
+    return f"HTTP {r.status_code}: {msg or r.text[:160]}".replace("\n", " ")[:220]
+
+
+def psi_run(url, api_key, strategy):
+    """PageSpeed Insights v5 (runPagespeed). Falls back to a keyless call if the key is denied."""
+    endpoint = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
+    base = {"url": url, "strategy": strategy, "category": "performance"}
+    try:
+        r = requests.get(endpoint, params=dict(base, key=api_key) if api_key else base, timeout=70)
+        if r.status_code == 200:
+            return r.json(), None
+        first = _psi_err(r)
+        if api_key and r.status_code in (401, 403):
+            r2 = requests.get(endpoint, params=base, timeout=70)
+            if r2.status_code == 200:
+                return r2.json(), None
+            return None, f"keyed: {first}; keyless: {_psi_err(r2)}"
+        return None, first
     except Exception as e:  # noqa: BLE001
         return None, str(e)[:200]
 

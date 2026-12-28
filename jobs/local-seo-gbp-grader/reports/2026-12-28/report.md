@@ -25,7 +25,7 @@ Config: `locations.json` · Places/PSI key: present
 | reviews | 10 | 10 | 7/10 |
 
 Not checked:
-- website — PageSpeed mobile: HTTP 403: Permission denied on the service.
+- website — PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.
 - keywords — GBP services list not checked (Places API (New) does not expose GBP services)
 - keywords — landing-page evidence covers 12 crawled pages only
 - gbp — holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)
@@ -111,8 +111,8 @@ Not checked:
 | Query | Rank | Name | Rating | Reviews | Categories |
 |---|---|---|---|---|---|
 | pottery classes brampton | 1 | Happy Hands Pottery & Art Studio – Downtown Brampton | 4.9 | 115 | educational_institution, art_studio, service, point_of_interest |
-| pottery classes brampton | 2 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, store, point_of_interest, establishment |
-| pottery classes brampton | 3 | The Pottery Hut | 4.8 | 242 | educational_institution, childrens_camp, store, event_venue |
+| pottery classes brampton | 2 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, point_of_interest, store, establishment |
+| pottery classes brampton | 3 | The Pottery Hut | 4.8 | 242 | educational_institution, childrens_camp, event_venue, service |
 | pottery classes brampton | 4 | Happy Hands Pottery Vaughan Metropolitan Centre | 5 | 9 | educational_institution, art_studio, service, point_of_interest |
 | pottery classes brampton | 5 | Visual Arts Brampton | 4.6 | 88 | non_profit_organization, association_or_organization, point_of_interest, establishment |
 | art classes brampton | 1 | Visual Arts Brampton | 4.6 | 88 | non_profit_organization, association_or_organization, point_of_interest, establishment |
@@ -120,7 +120,7 @@ Not checked:
 | art classes brampton | 3 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, store, point_of_interest, establishment |
 | art classes brampton | 4 | Happy Hands Pottery & Art Studio – Downtown Brampton | 4.9 | 115 | educational_institution, art_studio, service, point_of_interest |
 | art classes brampton | 5 | Catch The Moments | 4.7 | 16 | educational_institution, art_studio, service, point_of_interest |
-| paint night brampton | 1 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, store, point_of_interest, establishment |
+| paint night brampton | 1 | Crock A Doodle Brampton-West | 4.8 | 392 | art_studio, point_of_interest, store, establishment |
 | paint night brampton | 2 | Visual Arts Brampton | 4.6 | 88 | non_profit_organization, association_or_organization, point_of_interest, establishment |
 | paint night brampton | 3 | The Canvas Creative Studio | 4.9 | 34 | event_venue, point_of_interest, establishment |
 | paint night brampton | 4 | MAGIC FINGERS ART STUDIOS | 4.9 | 54 | educational_institution, service, point_of_interest, establishment |
@@ -144,7 +144,7 @@ Not checked:
 | reviews | 5.7 | 10 | 7/10 |
 
 Not checked:
-- website — PageSpeed mobile: HTTP 403: Permission denied on the service.
+- website — PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.
 - keywords — GBP services list not checked (Places API (New) does not expose GBP services)
 - keywords — landing-page evidence covers 10 crawled pages only
 - gbp — holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)
@@ -232,9 +232,9 @@ Not checked:
 |---|---|---|---|---|---|
 | pottery classes vaughan | 1 | Crock A Doodle Vaughan Maple | 4.7 | 245 | art_studio, point_of_interest, establishment |
 | pottery classes vaughan | 2 | Happy Hands Pottery Vaughan Metropolitan Centre | 5 | 9 | educational_institution, art_studio, service, point_of_interest |
-| pottery classes vaughan | 3 | Moj Pottery Studio | 4.9 | 187 | store, manufacturer, service, point_of_interest |
+| pottery classes vaughan | 3 | Moj Pottery Studio | 4.9 | 187 | store, manufacturer, educational_institution, service |
 | pottery classes vaughan | 4 | Bico Studio | 4.9 | 115 | store, point_of_interest, establishment |
-| pottery classes vaughan | 5 | Art Spot | 5 | 118 | art_studio, clothing_store, cafe, service |
+| pottery classes vaughan | 5 | Art Spot | 5 | 118 | art_studio, cafe, clothing_store, educational_institution |
 | paint night vaughan | 1 | Pinot's Palette | 4.8 | 449 | art_studio, event_venue, educational_institution, service |
 | paint night vaughan | 2 | Paint Paradise Mobile Studio | 5 | 43 | art_studio, point_of_interest, establishment |
 | paint night vaughan | 3 | Crock A Doodle Vaughan Maple | 4.7 | 245 | art_studio, point_of_interest, establishment |

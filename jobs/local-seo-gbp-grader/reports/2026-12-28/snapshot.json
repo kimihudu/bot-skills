@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:02:03+00:00",
+  "generated_at": "2026-12-28T15:08:01+00:00",
   "locations": {
     "brampton": {
       "label": "Downtown Brampton",
@@ -586,7 +586,7 @@
         }
       ],
       "notes": [
-        "website \u2014 PageSpeed mobile: HTTP 403: Permission denied on the service.",
+        "website \u2014 PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
         "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
         "keywords \u2014 landing-page evidence covers 12 crawled pages only",
         "gbp \u2014 holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)",
@@ -616,8 +616,8 @@
             "reviews": 392,
             "categories": [
               "art_studio",
-              "store",
               "point_of_interest",
+              "store",
               "establishment"
             ],
             "website": "https://crockadoodle.com/brampton-west/",
@@ -631,8 +631,8 @@
             "categories": [
               "educational_institution",
               "childrens_camp",
-              "store",
-              "event_venue"
+              "event_venue",
+              "service"
             ],
             "website": "http://www.thepotteryhut.ca/",
             "is_studio": false
@@ -746,8 +746,8 @@
             "reviews": 392,
             "categories": [
               "art_studio",
-              "store",
               "point_of_interest",
+              "store",
               "establishment"
             ],
             "website": "https://crockadoodle.com/brampton-west/",
@@ -1379,7 +1379,7 @@
         }
       ],
       "notes": [
-        "website \u2014 PageSpeed mobile: HTTP 403: Permission denied on the service.",
+        "website \u2014 PageSpeed mobile: keyed: HTTP 403: Permission denied on the service.; keyless: HTTP 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
         "keywords \u2014 GBP services list not checked (Places API (New) does not expose GBP services)",
         "keywords \u2014 landing-page evidence covers 10 crawled pages only",
         "gbp \u2014 holiday hours, GBP posts and product cards not checked (Places API (New) does not expose them)",
@@ -1423,8 +1423,8 @@
             "categories": [
               "store",
               "manufacturer",
-              "service",
-              "point_of_interest"
+              "educational_institution",
+              "service"
             ],
             "website": "https://www.mojpottery.com/",
             "is_studio": false
@@ -1449,9 +1449,9 @@
             "reviews": 118,
             "categories": [
               "art_studio",
-              "clothing_store",
               "cafe",
-              "service"
+              "clothing_store",
+              "educational_institution"
             ],
             "website": "https://www.myartspot.ca/",
             "is_studio": false
