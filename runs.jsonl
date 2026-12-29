@@ -9,3 +9,4 @@
 {"time": "2026-12-28T15:01:46+00:00", "bot": "seo", "task": "local-seo-gbp-grader", "result": "done", "proof": "jobs/local-seo-gbp-grader/reports/2026-12-28/report.md"}
 {"time": "2026-12-28T15:27:55+00:00", "bot": "seo", "task": "local-seo-gbp-grader", "result": "done", "proof": "jobs/local-seo-gbp-grader/reports/2026-12-28/report.md"}
 {"time": "2026-12-29T05:11:39+00:00", "bot": "seo", "task": "local-seo-gbp-grader", "result": "done", "proof": "jobs/local-seo-gbp-grader/reports/2026-12-29/report.md"}
+{"time": "2026-12-29T14:20:23+00:00", "bot": "qa", "task": "qa-cms", "result": "done", "proof": "jobs/qa-website/reports/2026-12-28-cms-qa-report.md"}
