@@ -16,6 +16,9 @@ Flags: `--no-places`, `--no-psi`, `--html-cache DIR` (browser-captured `index.js
 Output: `reports/<date>/report.md` + `reports/<date>/snapshot.json` (month-over-month diff
 appears automatically on the next run under `## Change since <date>`).
 
+Optional on request: `reports/<date>/fix-map.html` — a standalone Markmap mindmap
+(https://markmap.js.org) of the fixes by priority and exact paths.
+
 ## Modules (100 pts)
 
 | Module | Max | What it checks |

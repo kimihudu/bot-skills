@@ -41,6 +41,7 @@ Build an internal tool that audits Downtown Brampton (bra.happyhandspottery.ca) 
 - Prioritized Action List: Fixes ranked by impact (High / Medium / Low) with exact page/field to update.
 - Competitor Table: Side-by-side comparison vs. top 5 local competitors per keyword.
 - Formats: Clean Markdown report (for chat/GitLab) + JSON snapshot (for month-over-month diffing).
+- Optional on request: standalone HTML Markmap mindmap (https://markmap.js.org) grouping fixes by priority and exact page paths.
 
 ## 6. Architecture & Milestones
 - Stack: Python (or Node.js/TypeScript) CLI + JSON history store; optional simple web dashboard later.
