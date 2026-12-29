@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:45:01+00:00",
+  "generated_at": "2026-12-29T01:00:01+00:00",
   "currency": "USD",
   "today": {
     "date": "2026-12-29",
@@ -54,17 +54,17 @@
     },
     {
       "date": "2026-12-28",
-      "tokens": 77652426,
-      "input": 3735578,
-      "output": 373808,
-      "cache_read": 73543040,
+      "tokens": 77679311,
+      "input": 3735582,
+      "output": 373809,
+      "cache_read": 73569920,
       "cache_write": 0,
-      "cost_usd": 0.714074,
+      "cost_usd": 0.714172,
       "sessions": 3
     }
   ],
   "total": {
-    "tokens": 124742642,
-    "cost_usd": 0.994995
+    "tokens": 124769527,
+    "cost_usd": 0.995093
   }
 }
