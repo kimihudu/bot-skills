@@ -1,8 +1,39 @@
 {
   "date": "2026-12-30",
   "job": "vercel-mcp-logs",
-  "status": "not_checked",
-  "reason": "Vercel MCP authorization required",
-  "projects": [],
-  "source": "Vercel MCP (https://mcp.vercel.com)"
+  "status": "partial",
+  "reason": "Token valid for project/deployments; runtime logs denied (403 permission_denied)",
+  "token_valid": true,
+  "runtime_logs": {
+    "status": "not_checked",
+    "http_status": 403,
+    "error": "You don't have access to runtime logs for this project."
+  },
+  "projects": [
+    {
+      "name": "happyhandspottery-v2",
+      "id": "prj_MBot2whW8vGakAVgNOJ0p07RdDwz",
+      "team_id": "team_054y7Uh819Y00F9WJzszZ2P7",
+      "latest_deployment": {
+        "id": "dpl_CZxcv5oE1Zn3XJZUNrC7X9jCfCEV",
+        "state": "READY",
+        "created": "2026-12-29T19:17:41.908Z",
+        "target": null,
+        "ready_substate": "STAGED"
+      },
+      "production_deployment": {
+        "id": "dpl_4tLcTPpt8j26v6o1sSwFMmopKkb2",
+        "state": "READY",
+        "created": "2026-12-29T14:20:18.157Z",
+        "target": "production",
+        "ready_substate": "PROMOTED"
+      },
+      "last_10_states": {
+        "READY": 5,
+        "CANCELED": 5,
+        "ERROR": 0
+      }
+    }
+  ],
+  "source": "Vercel REST API + vercel logs CLI"
 }
