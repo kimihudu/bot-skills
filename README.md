@@ -7,6 +7,7 @@
 | clarity-daily-report | qa | Daily Clarity traffic, dead clicks, low-traffic pages |
 | gmb-daily-audit | seo | Daily Google Business Profile audit (needs Google API key) |
 | daily-trend-research | default | Daily trend report with social, product and service ideas |
+| vercel-mcp-logs | seo | Daily Vercel runtime errors/logs + failed deployments via Vercel MCP |
 
 Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check products`, `Clarity report`, `Trends`, or `GBP check` in chat.
 
@@ -24,6 +25,7 @@ Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check prod
 - `jobs/clarity-report/` — daily Microsoft Clarity report: traffic, dead clicks, low-traffic pages (CLI, reports)
 - `jobs/gmb-audit/` — daily GMB profile audit (request + skill; needs Google API key)
 - `jobs/qa-website/` — QA website, report the bug (request, skill, reports)
+- `jobs/vercel-mcp-logs/` — daily Vercel MCP runtime errors/logs + deployment check (skill, reports)
 
 ## Usage
 

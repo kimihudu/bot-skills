@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-30",
+  "job": "vercel-mcp-logs",
+  "status": "not_checked",
+  "reason": "Vercel MCP authorization required",
+  "projects": [],
+  "source": "Vercel MCP (https://mcp.vercel.com)"
+}

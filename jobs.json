@@ -56,6 +56,13 @@
       "callout": "GBP check",
       "what": "Now covered by the SEO grader GBP module (no separate report)",
       "report": ""
+    },
+    {
+      "id": "vercel-mcp-logs",
+      "name": "Vercel MCP logs",
+      "callout": "Vercel logs",
+      "what": "Daily Vercel runtime errors/logs + failed deployments via Vercel MCP",
+      "report": "jobs/vercel-mcp-logs/reports/2026-12-30/report.md"
     }
   ]
 }
