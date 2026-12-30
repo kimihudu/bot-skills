@@ -9,6 +9,7 @@
 | daily-trend-research | default | Daily trend report with social, product and service ideas |
 | vercel-mcp-logs | seo | Daily Vercel runtime errors/logs + failed deployments via Vercel MCP |
 | domain-email-auth | qa | SPF, DKIM, DMARC, MX + Spamhaus DBL check via DNS-over-HTTPS (score + actions) |
+| gitlab-agent-workflow-kit | all | GitLab/GitHub agent workflow kit: rules, templates, traceability blocks, CI exit codes, tokens, protection |
 
 Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check products`, `Clarity report`, `Trends`, or `GBP check` in chat.
 
