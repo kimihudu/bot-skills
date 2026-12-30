@@ -1,0 +1,51 @@
+name: Agent checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/check.sh lint
+
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sh scripts/check.sh contract
+
+  traceability:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$REPO"
+          gh_get() { curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/$1"; }
+          gh_get "pulls/$PR" | jq -r '.body // empty' > pr.md
+          python3 scripts/trace_check.py --roadmap docs/roadmap.md --file pr.md
+          ids=$(grep -oiE "(closes|fixes|resolves) #[0-9]+" pr.md | grep -oE "[0-9]+" || true)
+          for id in $ids; do
+            gh_get "issues/$id" | jq -r '.body // empty' > issue.md
+            python3 scripts/trace_check.py --roadmap docs/roadmap.md --file issue.md
+          done
