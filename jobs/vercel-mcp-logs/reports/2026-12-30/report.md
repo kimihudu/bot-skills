@@ -1,6 +1,6 @@
 # Vercel MCP Logs — 2026-12-30
 
-**Status:** Partial — Vercel token valid; runtime logs not accessible
+**Status:** Partial — team-scoped token valid; runtime logs not accessible; Vercel MCP OAuth pending
 
 ## Summary
 
@@ -9,6 +9,7 @@ The Vercel access token is present and works for project and deployment reads. R
 ## Token / project check
 
 - Token found in `~/.hermes/.env` and accepted by the Vercel API.
+- Vercel reports the token is **team-scoped** (“this endpoint requires a token for your personal account. The current token is scoped to a team”).
 - Project: **`happyhandspottery-v2`**
   - Project ID: `prj_MBot2whW8vGakAVgNOJ0p07RdDwz`
   - Team ID: `team_054y7Uh819Y00F9WJzszZ2P7`
@@ -28,10 +29,16 @@ The Vercel access token is present and works for project and deployment reads. R
 - The REST `runtime-logs` stream opened but returned no data before the read timeout.
 - Deployment build events are accessible and return 200.
 
+## Vercel MCP
+
+- Official Vercel MCP server (`https://mcp.vercel.com`) install was initiated in Hermes.
+- OAuth requires a Vercel sign-in in the host browser; this browser is not signed in.
+- Sending the API token as a Bearer token to `mcp.vercel.com` returns `401 invalid_token`; the MCP server requires OAuth, not the access token.
+
 ## What is needed
 
-- A Vercel token with runtime-log/observability access for the team (create a Full Account or appropriately scoped team token, not a project-only/Connect token), **or**
-- Complete Vercel MCP OAuth with a user who has observability access.
+- A **personal account** Vercel token (Account Settings → Tokens, scope Personal Account) with access to the team, **or** a team-scoped token whose user has the required runtime-log/observability role. The current token is team-scoped and still gets 403.
+- Complete Vercel MCP OAuth with a Vercel user who has observability access (needed for the MCP tool path).
 
 Once runtime-log access is granted, rerun `vercel-mcp-logs` to fetch the 24-hour error clusters and grouped runtime logs.
 

@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "job": "vercel-mcp-logs",
   "status": "partial",
-  "reason": "Token valid for project/deployments; runtime logs denied (403 permission_denied)",
+  "reason": "Team-scoped token valid for project/deployments; runtime logs denied (403 permission_denied); Vercel MCP OAuth pending",
   "token_valid": true,
   "runtime_logs": {
     "status": "not_checked",
@@ -35,5 +35,11 @@
       }
     }
   ],
-  "source": "Vercel REST API + vercel logs CLI"
+  "source": "Vercel REST API + vercel logs CLI",
+  "token_scope": "team",
+  "mcp": {
+    "status": "oauth_pending",
+    "server": "https://mcp.vercel.com",
+    "api_token_rejected": true
+  }
 }
