@@ -6,7 +6,7 @@
       "name": "QA website",
       "callout": "QA site",
       "what": "404/5xx scan on all 3 homepages, image loads, Vaughan copy/slug bugs",
-      "report": "jobs/qa-website/reports/2026-12-27-qa-recheck.md"
+      "report": "jobs/qa-website/reports/2026-12-30-404-check.md"
     },
     {
       "id": "qa-cms",
