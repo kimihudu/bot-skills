@@ -18,6 +18,16 @@ def esc(s):
     return html.escape(str(s or ""))
 
 
+def cadence(v):
+    if v is None:
+        return ("—", "")
+    if v >= 1:
+        return ("daily", "daily")
+    if v >= 0.1:
+        return ("weekly", "weekly")
+    return ("monthly", "monthly")
+
+
 def main():
     cfg = json.loads((ROOT / "jobs.json").read_text())
     jobs = cfg.get("jobs", [])
@@ -32,6 +42,18 @@ def main():
     for r in runs:
         last[r.get("task")] = r
 
+    routine = {}
+    rpath = ROOT / "routines.csv"
+    if rpath.exists():
+        for i, line in enumerate(rpath.read_text().splitlines()):
+            parts = line.split(",")
+            if i == 0 or len(parts) < 2:
+                continue
+            try:
+                routine[parts[0].strip()] = float(parts[1])
+            except ValueError:
+                pass
+
     rows = []
     for j in jobs:
         r = last.get(j["id"])
@@ -40,16 +62,19 @@ def main():
         report = j.get("report") or ""
         rep_cell = (f'<a href="{REPO}{esc(report)}" target="_blank">open ↗</a>' if report
                     else f'<span class="muted">{esc(j.get("what", "no report yet"))}</span>')
+        cad, cad_cls = cadence(routine.get(j["id"]))
         rows.append(
             "<tr>"
             f'<td class="call">{esc(j.get("callout") or j["name"])}</td>'
             f'<td>{esc(j["name"])}<div class="muted">{esc(j.get("what", ""))}</div></td>'
+            f'<td><span class="cad {cad_cls}">{esc(cad)}</span></td>'
             f'<td class="mono">{esc(when) or "—"}</td>'
             f'<td><span class="badge {esc(result)}">{esc(result)}</span></td>'
             f"<td>{rep_cell}</td>"
             "</tr>"
         )
 
+    daily = sum(1 for j in jobs if routine.get(j["id"], 0) >= 1)
     updated = cfg.get("updated") or datetime.now(timezone.utc).date().isoformat()
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -81,6 +106,8 @@ def main():
   .badge.done {{ background: #14532d; color: #86efac; }}
   .badge.failed {{ background: #7f1d1d; color: #fca5a5; }}
   .badge.needs_approval {{ background: #78350f; color: #fcd34d; }}
+  .cad {{ font-size: 11px; color: #94a3b8; }}
+  .cad.daily {{ color: #86efac; }}
   a {{ color: #60a5fa; }}
   footer {{ margin-top: 16px; color: #64748b; font-size: 12px; }}
 </style>
@@ -88,7 +115,7 @@ def main():
 <body>
 <div class="wrap">
   <h1>Happy Hands bot team — job board</h1>
-  <div class="sub">{len(jobs)} jobs · latest reports &amp; last run · updated {esc(updated)}</div>
+  <div class="sub">{len(jobs)} jobs · {daily} daily · latest reports &amp; last run · updated {esc(updated)}</div>
   <div class="links">
     <a href="./graph/index.html">live graph (animated) ↗</a>
     <a href="./JOBS.md">job menu (JOBS.md) ↗</a>
@@ -98,7 +125,7 @@ def main():
   </div>
   <div class="box">
     <table>
-      <thead><tr><th>Callout</th><th>Job</th><th>Last run (UTC)</th><th>Result</th><th>Report</th></tr></thead>
+      <thead><tr><th>Callout</th><th>Job</th><th>Routine</th><th>Last run (UTC)</th><th>Result</th><th>Report</th></tr></thead>
       <tbody>
         {''.join(rows)}
       </tbody>
