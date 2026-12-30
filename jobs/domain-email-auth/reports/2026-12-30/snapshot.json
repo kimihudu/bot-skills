@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T15:57:57+00:00",
+  "domain": "happyhandspottery.ca",
+  "score": 89,
+  "components": {
+    "spf": 30,
+    "dkim": 30,
+    "dmarc": 14,
+    "mx": 15
+  },
+  "checks": {
+    "spf": {
+      "count": 1,
+      "records": [
+        "v=spf1 a mx a:happyhandspottery.ca ip4:67.202.92.18 ip4:198.60.193.18 ip4:198.60.193.145 ip4:208.100.34.151 include:_spf.google.com ~all"
+      ],
+      "txt_count": 3,
+      "status": "pass",
+      "verdict": "one record, ends in ~all",
+      "qualifier": "~all",
+      "mechanisms": [
+        "a",
+        "mx",
+        "a:happyhandspottery.ca",
+        "ip4:67.202.92.18",
+        "ip4:198.60.193.18",
+        "ip4:198.60.193.145",
+        "ip4:208.100.34.151",
+        "include:_spf.google.com"
+      ],
+      "lookups": 4,
+      "lookup_limit_ok": true,
+      "includes": [
+        "_spf.google.com"
+      ],
+      "ip4": [
+        "67.202.92.18",
+        "198.60.193.18",
+        "198.60.193.145",
+        "208.100.34.151"
+      ],
+      "ip6": [],
+      "missing_includes": [],
+      "notes": [],
+      "score": 30,
+      "max": 30,
+      "action": "Keep exactly one SPF record"
+    },
+    "dkim": {
+      "status": "pass",
+      "found": true,
+      "selectors_checked": [
+        "google",
+        "default"
+      ],
+      "selectors_found": [
+        {
+          "selector": "google",
+          "name": "google._domainkey.happyhandspottery.ca",
+          "record": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqU7xdbDRrmvPqk6BxT+IxFqjIj4wHaJV/ivU7fBQyie+oETZ7407wXO/hWUVaj1kvJZAwx6aLIUV0z7K6SXLHy9w4x+A2P9lgo2aU2tAMZEItIh4GKEYGkHJxZGFDmuEQBNQ98WjxQSAIGyjveUpQrty0qjSdMF3TR6xgQRTrdWX+uLimFWl+l/QvoNIwX5W+d+Fk1m9/RNLmMn/bv6FleEjh1QqzKs9yodxkJ8laSfkrDHzd7l+gmcHRKk6wGe/OhWx9dNyzmDSOQjR1xhSba/3aXKyEoPXQZIPXYwF/2f+u7R0VGooFGeVow4zTDLZRopGmt5laCC9fjTsOm/pYQIDAQAB",
+          "version": "DKIM1",
+          "key_type": "rsa",
+          "bits": 2048,
+          "p_len": 392,
+          "revoked": false,
+          "valid": true
+        }
+      ],
+      "selector": "google",
+      "bits": 2048,
+      "key_type": "rsa",
+      "score": 30,
+      "max": 30,
+      "verdict": "DKIM present (google, 2048-bit RSA)",
+      "action": "DNS record is in place. Manual: confirm Google Admin shows DKIM active, then Send test",
+      "errors": []
+    },
+    "dmarc": {
+      "count": 1,
+      "records": [
+        "v=DMARC1; p=none;"
+      ],
+      "status": "warn",
+      "record": "v=DMARC1; p=none;",
+      "policy": "none",
+      "sp": null,
+      "pct": null,
+      "rua": null,
+      "rua_present": false,
+      "score": 14,
+      "max": 25,
+      "verdict": "v=DMARC1; p=none (no rua)",
+      "action": "p=none \u2014 monitoring only; move to p=quarantine after 2\u20134 weeks of clean reports; No rua= reporting address \u2014 add rua=mailto:dmarc@\u2026 to receive aggregate reports"
+    },
+    "mx": {
+      "records": [
+        {
+          "priority": 1,
+          "host": "smtp.google.com"
+        }
+      ],
+      "count": 1,
+      "expected": [
+        "smtp.google.com",
+        "aspmx.l.google.com"
+      ],
+      "status": "pass",
+      "matched": [
+        "smtp.google.com"
+      ],
+      "score": 15,
+      "max": 15,
+      "verdict": "MX 1 smtp.google.com",
+      "action": "None"
+    }
+  },
+  "dbl": {
+    "status": "clean",
+    "detail": "NXDOMAIN \u2014 domain not listed in Spamhaus DBL"
+  },
+  "notes": [
+    "DNS is managed at WPX \u2014 the WPX DNS panel only allows adding records, not editing in place; to replace the SPF record, add the new one and ask WPX support to delete the old one (never leave two SPF records).",
+    "admin@happyhandspottery.ca has no Google Workspace Admin rights \u2014 Jass completes the Workspace Admin steps (DKIM generation + Start authentication).",
+    "Google Workspace mailbox: MX = 1 smtp.google.com."
+  ],
+  "manual_checks": [
+    {
+      "name": "Google Admin Toolbox CheckMX",
+      "url": "https://toolbox.googleapps.com/apps/checkmx/",
+      "status": "not_checked"
+    },
+    {
+      "name": "MXToolbox SuperTool (spf:, dkim::google, dmarc:, blacklist)",
+      "url": "https://mxtoolbox.com/SuperTool.aspx",
+      "status": "not_checked"
+    },
+    {
+      "name": "Gmail 'Show original' \u2014 SPF/DKIM/DMARC PASS on a live test send",
+      "url": "https://mail.google.com/",
+      "status": "not_checked"
+    },
+    {
+      "name": "Mail-Tester score 9+/10",
+      "url": "https://www.mail-tester.com/",
+      "status": "not_checked"
+    },
+    {
+      "name": "Google Postmaster Tools (reputation + spam rate)",
+      "url": "https://postmaster.google.com/",
+      "status": "not_checked"
+    }
+  ],
+  "prev_date": null,
+  "diff": []
+}

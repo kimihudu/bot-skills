@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "jobs": [
+    {
+      "id": "domain-email-auth",
+      "name": "Domain email auth",
+      "callout": "Email DNS",
+      "what": "SPF · DKIM · DMARC · MX check via DNS-over-HTTPS + score, next actions, Phase 3 manual checklist",
+      "report": "jobs/domain-email-auth/reports/2026-12-30/report.md"
+    },
     {
       "id": "qa-website",
       "name": "QA website",

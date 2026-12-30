@@ -12,6 +12,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 | `GBP check` | gmb-daily-audit | Google Business Profile NAP/hours/rating audit | covered by the SEO grader GBP module (key now set) | `jobs/local-seo-gbp-grader/reports/2026-12-29/report.md` |
 | `SEO grader` | local-seo-gbp-grader | 0–100 score: GBP, website, competitors, keywords, AEO, reviews + prioritized fixes · Markmap HTML on request | `python3 jobs/local-seo-gbp-grader/grader.py --config jobs/local-seo-gbp-grader/locations.json --out jobs/local-seo-gbp-grader/reports --html-cache /home/hermes/workspace/htmlcache` | `jobs/local-seo-gbp-grader/reports/2026-12-29/report.md` |
 | `Vercel logs` | vercel-mcp-logs | Daily Vercel runtime errors/logs + failed deployments via Vercel MCP | Vercel MCP (no script) | `jobs/vercel-mcp-logs/reports/2026-12-30/report.md` |
+| `Email DNS` | domain-email-auth | SPF · DKIM · DMARC · MX + Spamhaus DBL check via DNS-over-HTTPS · score + actions | `python3 jobs/domain-email-auth/check.py --config jobs/domain-email-auth/config.json --out jobs/domain-email-auth/reports` | `jobs/domain-email-auth/reports/2026-12-30/report.md` |
 
 ## Phrases I also understand
 
@@ -22,7 +23,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 
 ## Rules
 
-- Check `routines.csv` for run frequency. Daily jobs listed there: qa-website, aeo-website-check, product-daily-audit, clarity-daily-report, vercel-mcp-logs.
+- Check `routines.csv` for run frequency. Daily jobs listed there: qa-website, aeo-website-check, product-daily-audit, clarity-daily-report, vercel-mcp-logs, domain-email-auth.
 - Nothing is scheduled in Hermes cron yet — these run when called.
 - Never treat a 429 (Vercel checkpoint) as a pass or a 404 — use a real browser.
 - Every run logs a row in `runs.jsonl` with its report path, then commits and pushes.

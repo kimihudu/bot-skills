@@ -1,0 +1,16 @@
+{
+  "domains": [
+    {
+      "domain": "happyhandspottery.ca",
+      "label": "Happy Hands Pottery — apex domain",
+      "mx_expected": ["smtp.google.com", "aspmx.l.google.com"],
+      "dkim_selectors": ["google", "default"],
+      "spf_required_includes": ["_spf.google.com"],
+      "notes": [
+        "DNS is managed at WPX — the WPX DNS panel only allows adding records, not editing in place; to replace the SPF record, add the new one and ask WPX support to delete the old one (never leave two SPF records).",
+        "admin@happyhandspottery.ca has no Google Workspace Admin rights — Jass completes the Workspace Admin steps (DKIM generation + Start authentication).",
+        "Google Workspace mailbox: MX = 1 smtp.google.com."
+      ]
+    }
+  ]
+}
