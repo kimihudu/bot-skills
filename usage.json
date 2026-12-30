@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-29T23:45:01+00:00",
+  "generated_at": "2026-12-30T00:00:01+00:00",
   "currency": "USD",
   "today": {
-    "date": "2026-12-29",
-    "tokens": 120197135,
-    "input": 9686205,
-    "output": 559058,
-    "cache_read": 109951872,
+    "date": "2026-12-30",
+    "tokens": 0,
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
     "cache_write": 0,
-    "cost_usd": 1.022798,
-    "sessions": 3
+    "cost_usd": 0.0,
+    "sessions": 0
   },
   "days": [
     {
