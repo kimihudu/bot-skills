@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "jobs": [
+    {
+      "id": "workshops-courses",
+      "name": "Workshops & courses",
+      "callout": "Workshops count",
+      "what": "Daily count + price stats of every workshop and course for Brampton & Vaughan; living index.md + daily report",
+      "report": "jobs/workshops-courses/reports/2026-12-31/report.md"
+    },
     {
       "id": "domain-email-auth",
       "name": "Domain email auth",

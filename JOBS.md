@@ -4,6 +4,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 
 | Callout | Job ID | What you get | Script | Latest report |
 |---|---|---|---|---|
+| `Workshops count` | workshops-courses | Daily count + price stats of every workshop and course per location · living `index.md` + daily report | `capture.js` (browser) → `python3 jobs/workshops-courses/track.py --capture <raw.json> --out jobs/workshops-courses/reports --index jobs/workshops-courses/index.md --index-json jobs/workshops-courses/index.json` | `jobs/workshops-courses/reports/2026-12-31/report.md` |
 | `QA site` | qa-website | 404/5xx scan on all 3 homepages, image loads, Vaughan copy/slug bugs | browser (no script) | `jobs/qa-website/reports/2026-12-27-qa-recheck.md` |
 | `AEO check` | aeo-website-check | AEO + GBP scorecard for Brampton & Vaughan | `python3 jobs/aeo-gbp-grader/grader.py --config jobs/aeo-gbp-grader/locations.json --out jobs/aeo-gbp-grader/reports` | `jobs/aeo-gbp-grader/reports/2026-12-27/report.md` |
 | `Check products` | product-daily-audit | Price + product-info audit on both shops | `python3 jobs/product-audit/audit.py --config jobs/aeo-gbp-grader/locations.json --out jobs/product-audit/reports` | `jobs/product-audit/reports/2026-12-27/report.md` |
@@ -24,7 +25,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 
 ## Rules
 
-- Check `routines.csv` for run frequency. Daily jobs listed there: qa-website, aeo-website-check, product-daily-audit, clarity-daily-report, vercel-mcp-logs, domain-email-auth.
+- Check `routines.csv` for run frequency. Daily jobs listed there: qa-website, aeo-website-check, product-daily-audit, clarity-daily-report, vercel-mcp-logs, domain-email-auth, workshops-courses.
 - Nothing is scheduled in Hermes cron yet — these run when called.
 - Never treat a 429 (Vercel checkpoint) as a pass or a 404 — use a real browser.
 - Every run logs a row in `runs.jsonl` with its report path, then commits and pushes.

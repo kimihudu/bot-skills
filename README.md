@@ -9,9 +9,10 @@
 | daily-trend-research | default | Daily trend report with social, product and service ideas |
 | vercel-mcp-logs | seo | Daily Vercel runtime errors/logs + failed deployments via Vercel MCP |
 | domain-email-auth | qa | SPF, DKIM, DMARC, MX + Spamhaus DBL check via DNS-over-HTTPS (score + actions) |
+| workshops-courses | qa | Daily count + price stats of every workshop and course on both studio sites; living index + report |
 | gitlab-agent-workflow-kit | all | GitLab/GitHub agent workflow kit: rules, templates, traceability blocks, CI exit codes, tokens, protection |
 
-Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check products`, `Clarity report`, `Trends`, or `GBP check` in chat.
+Callout menu: see [JOBS.md](JOBS.md) — say `Workshops count`, `QA site`, `AEO check`, `Check products`, `Clarity report`, `Trends`, or `GBP check` in chat.
 
 ## Reports
 
@@ -29,6 +30,7 @@ Callout menu: see [JOBS.md](JOBS.md) — say `QA site`, `AEO check`, `Check prod
 - `jobs/qa-website/` — QA website, report the bug (request, skill, reports)
 - `jobs/vercel-mcp-logs/` — daily Vercel MCP runtime errors/logs + deployment check (skill, reports)
 - `jobs/domain-email-auth/` — SPF · DKIM · DMARC · MX domain email check via DNS-over-HTTPS (request, skill, CLI, reports)
+- `jobs/workshops-courses/` — daily workshop + course count/price index per location (`index.md`, `index.json`, `reports/<date>/`), browser capture + `track.py`
 
 ## Usage
 

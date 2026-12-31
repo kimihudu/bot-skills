@@ -7,3 +7,4 @@ local-seo-gbp-grader,0.03,yes,no,no,yes
 vercel-mcp-logs,1,yes,no,no,yes
 domain-email-auth,1,yes,no,no,yes
 qa-cms,0.14,yes,no,no,yes
+workshops-courses,1,yes,no,no,yes

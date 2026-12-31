@@ -13,3 +13,4 @@
 {"time": "2026-12-30T04:43:34+00:00", "bot": "seo", "task": "vercel-mcp-logs", "result": "needs_approval", "proof": "jobs/vercel-mcp-logs/reports/2026-12-30/report.md"}
 {"time": "2026-12-30T14:40:04+00:00", "bot": "qa", "task": "qa-website", "result": "done", "proof": "jobs/qa-website/reports/2026-12-30-404-check.md"}
 {"time": "2026-12-30T15:58:16+00:00", "bot": "qa", "task": "domain-email-auth", "result": "done", "proof": "jobs/domain-email-auth/reports/2026-12-30/report.md"}
+{"time": "2026-12-31T05:13:38+00:00", "bot": "qa", "task": "workshops-courses", "result": "done", "proof": "jobs/workshops-courses/reports/2026-12-31/report.md"}
