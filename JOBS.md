@@ -18,6 +18,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 
 - `run all daily` — run the scripted jobs (AEO, products, Clarity) plus QA, log each, report paths.
 - `menu` / `jobs` — print this menu.
+- `/jobs` — Telegram/CLI quick command; prints the job index table from `jobs.json` + `runs.jsonl` (script: `scripts/list_jobs.py`).
 - `token cost` — refresh `usage.json` with `python3 scripts/token_cost_report.py`.
 - `weekly review` — Monday review: broke / fixed / noisy / merge / one decision.
 
