@@ -1,0 +1,7 @@
+# Code owners — owner review is required for these paths
+*                         @kimihudu
+/AGENTS.md                @kimihudu
+/docs/rules/              @kimihudu
+/docs/roadmap.md          @kimihudu
+/scripts/                 @kimihudu
+/.github/                 @kimihudu
