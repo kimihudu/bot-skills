@@ -18,7 +18,7 @@ spec_doc = "docs/specs/jobs.md"
 [[stages]]
 id = "S2"
 milestone = "Agent workflow kit"
-status = "in-progress"
+status = "done"
 spec_doc = "docs/specs/workflow-kit.md"
 
 [[stages]]
