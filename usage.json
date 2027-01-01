@@ -1,27 +1,17 @@
 {
-  "generated_at": "2027-01-01T07:15:01+00:00",
+  "generated_at": "2027-01-01T07:30:01+00:00",
   "currency": "USD",
   "today": {
     "date": "2027-01-01",
-    "tokens": 0,
-    "input": 0,
-    "output": 0,
-    "cache_read": 0,
+    "tokens": 103324698,
+    "input": 6612772,
+    "output": 462070,
+    "cache_read": 96249856,
     "cache_write": 0,
-    "cost_usd": 0.0,
-    "sessions": 0
+    "cost_usd": 1.217692,
+    "sessions": 1
   },
   "days": [
-    {
-      "date": "2026-12-17",
-      "tokens": 2649586,
-      "input": 759231,
-      "output": 36147,
-      "cache_read": 1854208,
-      "cache_write": 0,
-      "cost_usd": 0.0,
-      "sessions": 2
-    },
     {
       "date": "2026-12-19",
       "tokens": 6467497,
@@ -64,13 +54,13 @@
     },
     {
       "date": "2026-12-30",
-      "tokens": 98708507,
-      "input": 6315529,
-      "output": 450066,
-      "cache_read": 91942912,
+      "tokens": 1509568,
+      "input": 197607,
+      "output": 8793,
+      "cache_read": 1303168,
       "cache_write": 0,
-      "cost_usd": 1.155428,
-      "sessions": 2
+      "cost_usd": 0.03368,
+      "sessions": 1
     },
     {
       "date": "2026-12-31",
@@ -81,10 +71,20 @@
       "cache_write": 0,
       "cost_usd": 0.593915,
       "sessions": 2
+    },
+    {
+      "date": "2027-01-01",
+      "tokens": 103324698,
+      "input": 6612772,
+      "output": 462070,
+      "cache_read": 96249856,
+      "cache_write": 0,
+      "cost_usd": 1.217692,
+      "sessions": 1
     }
   ],
   "total": {
-    "tokens": 202737841,
-    "cost_usd": 2.01878
+    "tokens": 206214014,
+    "cost_usd": 2.114724
   }
 }
