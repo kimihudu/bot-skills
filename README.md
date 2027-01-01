@@ -11,6 +11,7 @@
 | domain-email-auth | qa | SPF, DKIM, DMARC, MX + Spamhaus DBL check via DNS-over-HTTPS (score + actions) |
 | workshops-courses | qa | Daily count + price stats of every workshop and course on both studio sites; living index + report |
 | gitlab-agent-workflow-kit | all | GitLab/GitHub agent workflow kit: rules, templates, traceability blocks, CI exit codes, tokens, protection |
+| brainmaxxing | all | Markdown brain vault + reflect/meditate/ruminate/plan/review/brain skills (adapted from poteto/brainmaxxing) |
 
 Callout menu: see [JOBS.md](JOBS.md) — say `Workshops count`, `QA site`, `AEO check`, `Check products`, `Clarity report`, `Trends`, or `GBP check` in chat.
 
