@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "jobs": [
+    {
+      "id": "harness-loop",
+      "name": "Harness loop",
+      "callout": "Harness loop",
+      "what": "Automated loop-written harness: small editor proposes 8 edits per round from failure logs; frozen execution model scores each against a held-out exam; best promoted; router harness rewritten",
+      "report": "jobs/harness-loop/reports/2027-01-02/report.md"
+    },
     {
       "id": "workshops-courses",
       "name": "Workshops & courses",
