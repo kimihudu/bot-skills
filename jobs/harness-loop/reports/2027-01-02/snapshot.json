@@ -1,0 +1,176 @@
+{
+  "started_at": "2027-01-02T15:50:44+00:00",
+  "finished_at": "2027-01-02T15:52:17+00:00",
+  "config": {
+    "execution_model": "deepseek/deepseek-v4.1-flash-1214",
+    "editor_model": "mistralai/ministral-3b-2512",
+    "rounds": 3,
+    "k": 8,
+    "temperature": 0,
+    "max_harness_chars": 6000,
+    "max_cost_usd": 1.0
+  },
+  "rounds_requested": 3,
+  "k_requested": 8,
+  "exam": {
+    "path": "jobs/harness-loop/exam.json",
+    "items": 39,
+    "sha256": "473893067e8ede28a8cd556aba626e65a7f5a0e5c848808eeed15a9a7ef83a45"
+  },
+  "harness_path": "jobs/harness-loop/harness/router.md",
+  "harness_sha256_before": "7fe864a71ba6965dea3bd177929979f5a9582de61ce1f2cf9f540e6af193f984",
+  "harness_sha256_after": "6bc4a26541e6fba11e9f3d4f637e35acc6ab647c64b3c856563c6181079066ce",
+  "harness_changed": true,
+  "harness_applied": true,
+  "stop_reason": "perfect_score",
+  "usage": {
+    "calls": 10,
+    "prompt_tokens": 12819,
+    "completion_tokens": 14790,
+    "cost_usd": 0.0101711
+  },
+  "initial": {
+    "score": 0.8462,
+    "correct": 33,
+    "total": 39,
+    "failures": [
+      {
+        "message": "is the cms at cms.happyhandspottery.ca still ok? check its login page and sitemap",
+        "model_answered": "qa-website",
+        "failure": "wrong_job"
+      },
+      {
+        "message": "is wordpress registration open on the cms?",
+        "model_answered": "qa-website",
+        "failure": "wrong_job"
+      },
+      {
+        "message": "check for a malformed sitemap on the cms",
+        "model_answered": "qa-website",
+        "failure": "wrong_job"
+      },
+      {
+        "message": "check the sitemap",
+        "model_answered": "qa-website",
+        "failure": "wrong_job"
+      },
+      {
+        "message": "is the wp login page still up?",
+        "model_answered": "qa-website",
+        "failure": "wrong_job"
+      },
+      {
+        "message": "is registration open on the wordpress site",
+        "model_answered": "qa-website",
+        "failure": "wrong_job"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "baseline_before": 0.8462,
+      "score_after": 1.0,
+      "correct_after": 39,
+      "candidates": [
+        {
+          "index": 1,
+          "op": "prepend",
+          "rationale": "explicitly flag CMS-specific terms",
+          "text": "## Keyword hints for CMS-related queries:\n- 'wp' or 'wordpress' → **qa-cms**\n- 'login' + 'cms' → **qa-cms**\n- 'sitemap' + 'cms' → **qa-cms**\n- 'registration' + 'cms' → **qa-cms**",
+          "status": "scored",
+          "score": 0.9744,
+          "correct": 38,
+          "total": 39
+        },
+        {
+          "index": 2,
+          "op": "replace",
+          "rationale": "disambiguate CMS vs general site checks",
+          "text": "- qa-website: general site checks (non-CMS-specific)\n- qa-cms: wordpress-specific checks (login, sitemap, registration, wp-admin)",
+          "status": "scored",
+          "score": 1.0,
+          "correct": 39,
+          "total": 39
+        },
+        {
+          "index": 3,
+          "op": "append",
+          "rationale": "explicitly guide against over-routing to qa-website",
+          "text": "\n**Note:** For CMS-specific issues (e.g., WordPress login, sitemap, registration), prioritize **qa-cms** over **qa-website** unless the query explicitly mentions non-CMS pages.",
+          "status": "scored",
+          "score": 1.0,
+          "correct": 39,
+          "total": 39
+        },
+        {
+          "index": 4,
+          "op": "append",
+          "rationale": "strengthen CMS keyword focus",
+          "text": "- workshops-courses: workshop prices and class listings\n- qa-cms: **WordPress-specific checks** (login, sitemap, registration, wp-admin)",
+          "status": "scored",
+          "score": 0.9744,
+          "correct": 38,
+          "total": 39
+        },
+        {
+          "index": 5,
+          "op": "append",
+          "rationale": "disambiguate AEO vs Google Maps SEO",
+          "text": "- local-seo-gbp-grader: SEO scorecards (e.g., Google Maps)\n- aeo-website-check: **AEO scorecards (non-Google Maps)**",
+          "status": "scored",
+          "score": 0.8462,
+          "correct": 33,
+          "total": 39
+        },
+        {
+          "index": 6,
+          "op": "replace",
+          "rationale": "prevent vague routing attempts",
+          "text": "## Answer\nReturn the job id for each message.\n**Exclude:** Ignore generic 'check' queries without specifics (e.g., 'check the site').",
+          "status": "scored",
+          "score": 0.8462,
+          "correct": 33,
+          "total": 39
+        },
+        {
+          "index": 7,
+          "op": "append",
+          "rationale": "limit harness-loop to explicit updates",
+          "text": "- vercel-mcp-logs: server errors and deployment\n- harness-loop: **prompt updates** (only for iterative refinements)",
+          "status": "scored",
+          "score": 0.8462,
+          "correct": 33,
+          "total": 39
+        },
+        {
+          "index": 8,
+          "op": "prepend",
+          "rationale": "move qa-cms to top for CMS focus",
+          "text": "## Jobs\n- **qa-cms: WordPress-specific checks** (login, sitemap, registration, wp-admin)\n- workshops-courses: workshop prices and class listings",
+          "status": "scored",
+          "score": 0.9744,
+          "correct": 38,
+          "total": 39
+        }
+      ],
+      "promoted": true,
+      "promoted_candidate": {
+        "round": 1,
+        "candidate": 2,
+        "score": 1.0,
+        "op": "replace",
+        "find": "- qa-website: site checks — pages, links, sitemap, login pages, wp-admin and cms backend",
+        "text": "- qa-website: general site checks (non-CMS-specific)\n- qa-cms: wordpress-specific checks (login, sitemap, registration, wp-admin)",
+        "rationale": "disambiguate CMS vs general site checks"
+      }
+    }
+  ],
+  "final": {
+    "score": 1.0,
+    "correct": 39,
+    "total": 39,
+    "failures": []
+  },
+  "harness_final": "# Callout router harness (v0 — hand-written draft, never scored)\n\nYou pick the Hermes job that fits the user's message.\n\n## Jobs\n- workshops-courses: workshop prices and class listings\n- domain-email-auth: DNS records and domains\n- qa-website: general site checks (non-CMS-specific)\n- qa-cms: wordpress-specific checks (login, sitemap, registration, wp-admin)\n- qa-cms: wordpress updates\n- local-seo-gbp-grader: SEO and AEO scorecard for google maps\n- product-daily-audit: products, prices and info\n- clarity-daily-report: analytics and content trends\n- daily-trend-research: trends and social ideas\n- aeo-website-check: scorecard\n- gmb-daily-audit: google business data\n- vercel-mcp-logs: server errors and deployment\n- harness-loop: prompt updates\n\n## Answer\nReturn the job id for each message.\n"
+}

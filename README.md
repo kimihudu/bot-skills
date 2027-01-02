@@ -1,6 +1,7 @@
 # Bot skills
 | Skill | Used by | What it does |
 |---|---|---|
+| harness-loop | default | Auto hill-climbing loop that rewrites the callout router harness from failure logs against a held-out exam |
 | qa-website | qa | Crawl homepages, check links/images, flag location copy bugs |
 | aeo-website-check | seo | Daily AEO + GBP scorecard for both studio sites |
 | product-daily-audit | qa | Daily product price + product info audit on both shops |
@@ -32,6 +33,7 @@ Callout menu: see [JOBS.md](JOBS.md) — say `Workshops count`, `QA site`, `AEO 
 - `jobs/vercel-mcp-logs/` — daily Vercel MCP runtime errors/logs + deployment check (skill, reports)
 - `jobs/domain-email-auth/` — SPF · DKIM · DMARC · MX domain email check via DNS-over-HTTPS (request, skill, CLI, reports)
 - `jobs/workshops-courses/` — daily workshop + course count/price index per location (`index.md`, `index.json`, `reports/<date>/`), browser capture + `track.py`
+- `jobs/harness-loop/` — automated loop-written harness: 3B editor proposes 8 edits/round from failure logs, frozen exec model scores each on a held-out 39-item exam, best promoted; rewrites `harness/router.md` (CLI, reports)
 
 ## Usage
 

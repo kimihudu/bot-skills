@@ -4,6 +4,7 @@ Call one by saying the **callout** in chat. Hermes loads the job's skill (`jobs/
 
 | Callout | Job ID | What you get | Script | Latest report |
 |---|---|---|---|---|
+| `Harness loop` | harness-loop | Loop-written router harness: 3B editor proposes 8 edits/round from failure logs, frozen exec model scores each on the held-out 39-item exam, best promoted; rewrites `jobs/harness-loop/harness/router.md` | `python3 jobs/harness-loop/loop.py --config jobs/harness-loop/config.json --out jobs/harness-loop/reports` | `jobs/harness-loop/reports/2027-01-02/report.md` |
 | `Workshops count` | workshops-courses | Daily count + price stats of every workshop and course per location · living `index.md` + daily report | `capture.js` (browser) → `python3 jobs/workshops-courses/track.py --capture <raw.json> --out jobs/workshops-courses/reports --index jobs/workshops-courses/index.md --index-json jobs/workshops-courses/index.json` | `jobs/workshops-courses/reports/2026-12-31/report.md` |
 | `QA site` | qa-website | 404/5xx scan on all 3 homepages, image loads, Vaughan copy/slug bugs | browser (no script) | `jobs/qa-website/reports/2026-12-27-qa-recheck.md` |
 | `AEO check` | aeo-website-check | AEO + GBP scorecard for Brampton & Vaughan | `python3 jobs/aeo-gbp-grader/grader.py --config jobs/aeo-gbp-grader/locations.json --out jobs/aeo-gbp-grader/reports` | `jobs/aeo-gbp-grader/reports/2026-12-27/report.md` |

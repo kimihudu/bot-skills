@@ -1,0 +1,18 @@
+{
+  "harness": "jobs/harness-loop/harness/router.md",
+  "exam": "jobs/harness-loop/exam.json",
+  "execution_model": "deepseek/deepseek-v4.1-flash-1214",
+  "editor_model": "mistralai/ministral-3b-2512",
+  "rounds": 3,
+  "k": 8,
+  "temperature": 0,
+  "max_tokens_exec": 4000,
+  "max_tokens_editor": 2500,
+  "max_harness_chars": 6000,
+  "max_cost_usd": 1.0,
+  "min_exam_items": 8,
+  "convergence_patience": 2,
+  "timeout_s": 180,
+  "api_base": "https://inference-api.nousresearch.com/v1",
+  "auth_json": "~/.hermes/auth.json"
+}
